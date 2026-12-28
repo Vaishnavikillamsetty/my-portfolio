@@ -1,1 +1,51 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-page: #f6f5fb;
+  --color-card: #ffffff;
+  --color-ink: #1b1726;
+  --color-body: #4d475e;
+  --color-line: #dedae9;
+  --color-violet: #6741d9;
+  --color-violet-dark: #5230b8;
+  --color-lilac: #e9e2ff;
+}
+
+/* In the base layer so utility classes such as text-white can override it */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  button { cursor: pointer; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+}
+
+dialog::backdrop { background: rgb(27 23 38 / 0.7); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

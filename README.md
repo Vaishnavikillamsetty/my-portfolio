@@ -18,7 +18,7 @@ My personal portfolio website. It covers my internship at the Smart City Researc
 - React 19 and TypeScript
 - Vite
 - Tailwind CSS v4
-- Framer Motion and Lucide icons
+- Lucide icons, Bricolage Grotesque and Figtree fonts
 - Deployed on Vercel
 
 ## Run it locally
@@ -42,7 +42,9 @@ npm run lint     # check the code
 
 ## Where to edit
 
-- `src/App.tsx`: all page content. Projects, skills and certifications are lists near the top of the file.
+- `src/data.ts`: projects, skills, certifications and links. A project with a `demo` link appears under "Live demos".
+- `public/previews/`: demo screenshots (1280 x 800).
+- `src/App.tsx`: page layout, About, Experience and Education.
 - `public/resume.pdf`: the resume that visitors download.
 
 ## Contact
