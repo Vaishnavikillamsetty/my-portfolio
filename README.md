@@ -1,40 +1,52 @@
-# Portfolio Website
+# Killamsetty Vaishnavi | Portfolio
 
-A responsive, dark-themed developer portfolio built with React, Vite, and Tailwind CSS.
+My personal portfolio website. It covers my internship at the Smart City Research Center (IIIT Hyderabad), my projects, skills, certifications and education, and includes my resume to download.
 
-- **Live URL:** [https://my-portfolio-virid-one-2aeidoa55c.vercel.app](https://my-portfolio-virid-one-2aeidoa55c.vercel.app)
-- **Repository:** [https://github.com/Vaishnavikillamsetty/my-portfolio](https://github.com/Vaishnavikillamsetty/my-portfolio)
+**Live site:** https://my-portfolio-virid-one-2aeidoa55c.vercel.app
 
-## Tech Stack
+## Featured projects
 
-- **Framework:** React + Vite
-- **Styling:** Tailwind CSS v4
-- **Language:** TypeScript
-- **Deployment:** Vercel
+| Project | What it does | Built with |
+| --- | --- | --- |
+| [PayProof AI](https://github.com/Vaishnavikillamsetty/payproof-ai) ([demo](https://payproof-frontend.vercel.app/)) | Payment risk analysis with rule checks, AI analysis and human review | FastAPI, React, TypeScript, PostgreSQL |
+| [SmartGriev](https://github.com/Vaishnavikillamsetty/Smart-Student-Grievance-Redressal-System-SmartGriev-) ([demo](https://smart-student-grievance-redressal-s.vercel.app/)) | Student grievance tracking from HOD to Principal to domain admin | Node.js, Express, SQLite |
+| [AI-Driven Resume Builder](https://github.com/Vaishnavikillamsetty/resume-builder) | Resume creation, preview and job description matching | Django, JavaScript, SQLite |
+| [AI-Powered Mock Interview Platform](https://github.com/Vaishnavikillamsetty/AI-Powered-Mock-Interview-Platform) | Interview questions and feedback from AI | Google Apps Script, Gemini API, Tailwind CSS |
 
-## Features
+## Tech stack
 
-- **Responsive Design:** Optimized for mobile, tablet, and desktop screens.
-- **Dark Theme:** Clean developer-focused dark aesthetic.
-- **Project Showcase:** Highlights key projects with detailed descriptions and links.
-- **Resume Download:** Direct access to PDF resume download.
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS v4
+- Framer Motion and Lucide icons
+- Deployed on Vercel
 
-## Local Setup
+## Run it locally
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Vaishnavikillamsetty/my-portfolio.git](https://github.com/Vaishnavikillamsetty/my-portfolio.git)
-   cd my-portfolio
-   
-2. **Install dependencies:**
-   ```bash
-   npm install
+You need [Node.js](https://nodejs.org/) 22.12 or newer.
 
-3. **Start the local development server:**
-   ```bash
-   npm run dev
+```bash
+git clone https://github.com/Vaishnavikillamsetty/my-portfolio.git
+cd my-portfolio
+npm install
+npm run dev
+```
 
-4. **Build for production:**
-   ```bash
-   npm run build
+Other commands:
 
+```bash
+npm run build    # type-check and build for production
+npm run preview  # preview the production build
+npm run lint     # check the code
+```
+
+## Where to edit
+
+- `src/App.tsx`: all page content. Projects, skills and certifications are lists near the top of the file.
+- `public/resume.pdf`: the resume that visitors download.
+
+## Contact
+
+- Email: killamsettyvaishnavi@gmail.com
+- LinkedIn: [vaishnavi-killamsetty](https://www.linkedin.com/in/vaishnavi-killamsetty-bb0517314)
+- GitHub: [Vaishnavikillamsetty](https://github.com/Vaishnavikillamsetty)

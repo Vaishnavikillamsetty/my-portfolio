@@ -51,7 +51,6 @@ interface Project {
   tech: string[];
   github?: string;
   demo?: string;
-  backend?: string;
   isHero?: boolean;
   isInternship?: boolean;
   problem: string;
@@ -61,32 +60,46 @@ interface Project {
   type: "featured" | "other";
 }
 
+const EMAIL = "killamsettyvaishnavi@gmail.com";
+const GITHUB_URL = "https://github.com/Vaishnavikillamsetty";
+const LINKEDIN_URL = "https://www.linkedin.com/in/vaishnavi-killamsetty-bb0517314";
+
+const NAV_LINKS = [
+  { name: "About", id: "about" },
+  { name: "Experience", id: "experience" },
+  { name: "Projects", id: "projects" },
+  { name: "Skills", id: "skills" },
+  { name: "Achievements", id: "achievements" },
+  { name: "Education", id: "education" },
+  { name: "Contact", id: "contact" }
+];
+
 const PROJECTS: Project[] = [
   {
     id: "payproof-ai",
     title: "PayProof AI",
-    subtitle: "Evidence-First Dispute Defense",
-    badge: "Razorpay AI Buildathon — AI Risk Manager",
+    subtitle: "Payment Risk Analysis Platform",
+    badge: "Razorpay AI Buildathon",
     type: "featured",
     isHero: true,
     description:
-      "An AI-assisted dispute defense prototype that combines evidence collection, deterministic policy rules, AI verification, completeness scoring, human-review routing, and audit logging.",
-    tech: ["FastAPI", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "SQLAlchemy", "AI"],
+      "A full-stack platform for reviewing disputed payments. It gathers the evidence for each case, flags risks with fixed rules, adds AI-assisted claim analysis, and leaves the final decision to a human reviewer.",
+    tech: ["FastAPI", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "SQLAlchemy", "OpenRouter"],
     demo: "https://payproof-frontend.vercel.app/",
     github: "https://github.com/Vaishnavikillamsetty/payproof-ai",
-    backend: "https://payproof-ai.onrender.com/",
     problem:
-      "Merchant chargeback disputes are historically manual, fragmented, and vulnerable to evidence omissions, leading to unnecessary financial losses.",
+      "When a customer disputes a payment, the proof is scattered across payment, delivery, OTP and communication records, so reviewing a case by hand is slow and evidence is easy to miss.",
     solution:
-      "Engineered an automated dispute processing prototype that verifies evidence completeness using AI and deterministic validation pipelines before human sign-off.",
+      "PayProof AI brings that evidence into one case, scores how complete it is, checks it for contradictions, and gives the reviewer an AI recommendation to approve or override.",
     features: [
-      "Deterministic policy rule evaluation",
-      "AI completeness scoring & automated verification",
-      "Human-in-the-loop review routing system",
-      "Immutable dispute audit logging & state management"
+      "Rule-based risk flags, such as amount mismatches and conflicting OTP records",
+      "Evidence completeness score from 0 to 100",
+      "AI-assisted claim analysis with a confidence score",
+      "Human review step before a case is resolved",
+      "Case lifecycle tracking and an audit log of every status change"
     ],
     contribution:
-      "Architected the full-stack prototype including FastAPI endpoints, stateful PostgreSQL schema, and interactive React dashboard."
+      "Built the FastAPI REST APIs, the PostgreSQL data model with SQLAlchemy, and the React and TypeScript frontend for reviewing cases, evidence, claims and risk scores."
   },
   {
     id: "smartgriev",
@@ -94,109 +107,107 @@ const PROJECTS: Project[] = [
     subtitle: "Smart Student Grievance & Accountability System",
     type: "featured",
     description:
-      "A full-stack grievance management system designed around a hierarchical workflow from Student to HOD, Principal, and Domain Admin, with role-based access, status tracking, notifications, evidence uploads, and AI-powered insights.",
-    tech: ["Node.js", "Express", "JavaScript", "SQLite", "JWT", "Google Generative AI", "Chart.js"],
+      "A full-stack system where students submit grievances and follow them from HOD to Principal to the responsible domain admin, with role-based dashboards, file uploads and AI-assisted priority detection.",
+    tech: ["Node.js", "Express", "JavaScript", "SQLite", "JWT", "Google Generative AI"],
     demo: "https://smart-student-grievance-redressal-s.vercel.app/",
     github: "https://github.com/Vaishnavikillamsetty/Smart-Student-Grievance-Redressal-System-SmartGriev-",
     problem:
-      "Educational institutions lack transparent multi-tier grievance escalation protocols, causing administrative delays and lost feedback.",
+      "Students often cannot see who is handling a complaint or whether it has moved forward, and urgent issues can get lost among routine ones.",
     solution:
-      "Built a hierarchical multi-role application enforcing rigid escalation permissions, evidence trails, and automated summary analytics.",
+      "SmartGriev gives every grievance a clear path, a status, a priority and a deadline, and shows each role only the grievances it is responsible for.",
     features: [
-      "Role-Based Access Control (Student, HOD, Principal, Admin)",
-      "Automated escalation triggers & audit tracking",
-      "AI-driven sentiment & priority insight summarization",
-      "Analytics dashboards with Chart.js integration"
+      "Separate dashboards for students, HODs, the Principal and domain admins",
+      "AI priority detection, with keyword rules also available",
+      "Deadlines with overdue and escalation levels",
+      "JWT login and file uploads for evidence"
     ],
     contribution:
-      "Designed backend database schema, middleware authorization layers, and frontend dashboard components."
+      "Built the Express APIs, SQLite database schema, authentication middleware and dashboard pages."
   },
   {
     id: "ai-resume-builder",
     title: "AI-Driven Resume Builder",
-    subtitle: "Dynamic CV Optimization Platform",
+    subtitle: "Resume Creation & Job Match Tool",
     type: "featured",
     description:
-      "A full-stack resume builder with authentication, CRUD operations, database storage, real-time preview, PDF download, and Gemini-powered job description analysis and skill suggestions.",
-    tech: ["Django", "HTML", "CSS", "JavaScript", "SQLite", "REST APIs", "Gemini API"],
+      "A full-stack web app for creating and editing a resume, previewing it, saving it as a PDF, and comparing it with a job description to see which skills match and which are missing.",
+    tech: ["Django", "Python", "JavaScript", "HTML", "CSS", "SQLite", "spaCy"],
     github: "https://github.com/Vaishnavikillamsetty/resume-builder",
     problem:
-      "Job seekers struggle to format resumes cleanly and align technical keywords to specific job descriptions.",
+      "Students and freshers find it hard to format a resume well and to tell which skills a job description is really asking for.",
     solution:
-      "Developed a full-stack web tool utilizing Google Gemini API to analyze target job postings and offer dynamic keyword/skill recommendations.",
+      "The app stores resume details in a structured profile, turns them into a formatted resume, and extracts keywords from a pasted job description to compare with the user's skills.",
     features: [
-      "Real-time reactive HTML/CSS preview & PDF export",
-      "Gemini-powered job description gap analysis",
-      "User authentication & cloud-persisted user profiles",
-      "REST API backend architecture with Django"
+      "User login with a saved profile for each user",
+      "Create, edit and delete education, experience, skills and certifications",
+      "Formatted resume preview with PDF output",
+      "Job description analysis showing matching and missing skills"
     ],
     contribution:
-      "Built the Django REST APIs, database models, client-side dynamic DOM updates, and Gemini API query pipeline."
+      "Built the Django models, forms and views, the resume templates, and the job description analysis."
   },
   {
     id: "ai-mock-interview",
     title: "AI-Powered Mock Interview Platform",
-    subtitle: "Adaptive Technical Assessment Tool",
+    subtitle: "Interview Practice with Instant Feedback",
     type: "featured",
     description:
-      "An AI-powered interview practice platform that dynamically generates technical interview questions and evaluates answers using Gemini AI.",
-    tech: ["HTML", "JavaScript", "Tailwind CSS", "Google Apps Script", "Gemini API"],
+      "An interview practice app that generates questions by topic and difficulty with the Gemini API, then evaluates each answer and gives a score and feedback.",
+    tech: ["Google Apps Script", "Gemini API", "JavaScript", "HTML", "Tailwind CSS"],
     github: "https://github.com/Vaishnavikillamsetty/AI-Powered-Mock-Interview-Platform",
     problem:
-      "Candidates lack dynamic, cost-free technical interview practice with tailored instant evaluation.",
+      "Students preparing for placements need regular interview practice, but quick and specific feedback is hard to get.",
     solution:
-      "Built an adaptive interview app that generates domain-specific MCQs, grades response nuances, and guarantees question uniqueness.",
+      "The app uses Gemini to create new questions for the chosen topic and level, and to explain how good each answer was.",
     features: [
-      "Dynamic difficulty tiers (Easy, Medium, Hard)",
-      "Duplicate question prevention logic",
-      "Instant scoring and personalized technical feedback",
-      "Lightweight serverless execution via Google Apps Script"
+      "Easy, medium and hard difficulty levels",
+      "Technical, behavioral, system design and coding practice",
+      "Already-asked questions are excluded from new requests",
+      "Score and written feedback on answers"
     ],
     contribution:
-      "Programmed prompt engineering logic, non-repeating state management, and custom evaluation scoring routines."
+      "Built the web interface, the Google Apps Script backend, and the Gemini prompts for generating questions and evaluating answers."
   },
   {
     id: "scrc-communication-app",
     title: "SCRC Communication App",
-    subtitle: "Internship Project",
+    subtitle: "Smart City Research Center, IIIT Hyderabad",
     type: "featured",
     isInternship: true,
     description:
-      "A React Native communication application developed during my Software Development Internship for real-time announcements and communication workflows.",
+      "A React Native (Expo) app for real-time announcements, developed during my internship and connected to LED matrix displays through ESP32/ESP8266 boards.",
     tech: ["React Native", "Expo", "REST APIs", "Firebase", "Supabase", "ESP32 / ESP8266"],
     problem:
-      "Smart City Research Center needed a cross-platform internal workflow for urgent broadcast notifications and hardware display integration.",
+      "Announcements needed to reach people quickly, both on their phones and on physical display boards.",
     solution:
-      "Engineered a modular React Native application connected to real-time cloud datastores and physical IoT display nodes.",
+      "A mobile app for sending and receiving announcements, with data synced in real time and text sent to LED matrix displays through an API.",
     features: [
-      "Real-time event broadcasting and status alerts",
-      "Cross-platform support using Expo and React Native",
-      "Embedded hardware sync with ESP32/ESP8266 LED boards",
-      "Authentication and storage via Firebase and Supabase"
+      "Real-time announcements in a mobile app",
+      "Data synchronization with Firebase and Supabase",
+      "Text display on LED matrix boards using ESP32/ESP8266"
     ],
     contribution:
-      "Developed native mobile UI modules, integrated REST APIs, and configured hardware communication layers."
+      "Developed the React Native app, integrated the REST APIs, Firebase and Supabase, and worked on the API-based LED display."
   },
   {
     id: "railway-gate-control",
     title: "Automatic Railway Gate Control System",
-    subtitle: "Embedded IoT Automation",
+    subtitle: "Embedded Automation",
     type: "other",
     description:
-      "An automated railway gate system using distance detection and servo motor control.",
-    tech: ["Arduino Nano", "C++", "Ultrasonic Sensor", "Servo Motor"],
+      "An Arduino prototype that closes a railway gate when an ultrasonic sensor detects something approaching, and opens it again once the track is clear.",
+    tech: ["Arduino", "C++", "Ultrasonic Sensor", "Servo Motor"],
     github: "https://github.com/Vaishnavikillamsetty/Automatic-Railway-Gate-Control-System",
     problem:
-      "Unmanned level crossings pose safety hazards due to delayed manual gate operation.",
+      "Manually operated railway gates depend on a person acting in time, which is a safety risk.",
     solution:
-      "Programmed a micro-controller circuit that detects approaching trains automatically and actuates mechanical gates.",
+      "An Arduino measures distance with an ultrasonic sensor and moves the gate with a servo motor.",
     features: [
-      "Real-time ultrasonic range sensing",
-      "Precision servo motor gate positioning",
-      "Low-latency response programmed in C++"
+      "Ultrasonic distance measurement",
+      "Automatic gate opening and closing with a servo motor"
     ],
     contribution:
-      "Designed circuit architecture, sensor calibration logic, and embedded C++ firmware."
+      "Built the circuit and wrote the Arduino program."
   }
 ];
 
@@ -204,44 +215,42 @@ const SKILL_CATEGORIES = [
   {
     title: "Languages",
     icon: Code2,
-    skills: ["Python", "C", "C++", "JavaScript"]
+    skills: ["Python", "Java", "JavaScript", "TypeScript", "SQL"]
   },
   {
-    title: "Frontend",
+    title: "Web & Mobile",
     icon: Layout,
-    skills: ["HTML5", "CSS3", "React.js", "React Native (Expo)", "Tailwind CSS"]
+    skills: ["HTML", "CSS", "React.js", "React Native (Expo)", "Tailwind CSS"]
   },
   {
-    title: "Backend",
+    title: "Backend & APIs",
     icon: Server,
-    skills: ["Django", "Node.js", "FastAPI", "REST APIs", "Google Apps Script"]
+    skills: ["Django", "FastAPI", "Node.js", "REST APIs", "Google Apps Script"]
   },
   {
     title: "Databases",
     icon: Database,
-    skills: ["SQL", "MySQL", "MongoDB", "SQLite", "Firebase", "Supabase"]
+    skills: ["PostgreSQL", "SQLite", "Firebase", "Supabase"]
   },
   {
-    title: "Tools & IoT",
+    title: "Tools & Hardware",
     icon: Cpu,
-    skills: ["Git", "GitHub", "Postman", "Android Studio", "Arduino IDE", "ESP32 / ESP8266"]
+    skills: ["Git", "GitHub", "Postman", "Arduino", "ESP32 / ESP8266"]
   },
   {
-    title: "Concepts",
+    title: "Software Engineering",
     icon: Layers,
-    skills: ["DBMS", "OOP", "MVC", "Agile Software Development"]
+    skills: ["OOP", "MVC Architecture", "CRUD Operations", "API Integration"]
   }
 ];
 
 const CERTIFICATIONS = [
-  "Generative AI",
-  "Python",
-  "Web Development",
-  "Advanced UI Development",
-  "NPTEL DBMS",
-  "Joy of Computing Using Python",
-  "Django",
-  "AWS Academy Generative AI Foundations"
+  { name: "The Joy of Computing Using Python (Silver Badge)", issuer: "NPTEL", date: "2025" },
+  { name: "Database Management Systems", issuer: "NPTEL", date: "2026" },
+  { name: "Cyber Security and Privacy", issuer: "NPTEL", date: "2026" },
+  { name: "Web Development Using Django", issuer: "APSSDC", date: "Jan 2025" },
+  { name: "Advanced UI Development with JavaScript", issuer: "AITAM", date: "Sept 2024" },
+  { name: "Generative AI Foundations", issuer: "AWS Academy" }
 ];
 
 // ==========================================
@@ -265,7 +274,7 @@ export default function Portfolio() {
     // Simulated loading transition
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1800);
+    }, 600);
 
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -289,12 +298,27 @@ export default function Portfolio() {
           }
         });
       },
-      { threshold: 0.3 }
+      // Active section = the one crossing the middle of the screen (works for tall sections too)
+      { rootMargin: "-45% 0px -50% 0px" }
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  // While a project is open: close it with Escape and stop the page behind it from scrolling
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
@@ -363,32 +387,20 @@ export default function Portfolio() {
       {/* STICKY NAVBAR */}
       <header className="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-[#08080a]/80 border-b border-slate-800/60 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <a 
-  href="#hero" 
-  onClick={(e) => {
-    e.preventDefault(); 
-    scrollToSection("hero");
-  }} 
-  className="flex items-center gap-2 transition-transform hover:scale-105"
->
-  <img 
-    src="/logo.jpg" 
-    alt="Vaishnavi Logo" 
-    className="h-8 w-auto object-contain" 
-  />
-</a>
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("hero");
+            }}
+            className="flex items-center gap-2 transition-transform hover:scale-105"
+          >
+            <img src="/logo.jpg" alt="Killamsetty Vaishnavi, back to top" className="h-8 w-auto object-contain" />
+          </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 font-medium text-sm text-slate-400">
-            {[
-              { name: "About", id: "about" },
-              { name: "Experience", id: "experience" },
-              { name: "Projects", id: "projects" },
-              { name: "Skills", id: "skills" },
-              { name: "Achievements", id: "achievements" },
-              { name: "Education", id: "education" },
-              { name: "Contact", id: "contact" }
-            ].map((link) => (
+          <nav className="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-400">
+            {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
@@ -408,7 +420,7 @@ export default function Portfolio() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href="/resume.pdf"
               download
@@ -422,8 +434,9 @@ export default function Portfolio() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-slate-300 hover:text-cyan-400 focus:outline-none"
-            aria-label="Toggle Navigation"
+            className="lg:hidden text-slate-300 hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-cyan-400"
+            aria-label="Toggle navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -437,17 +450,9 @@ export default function Portfolio() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-x-0 top-20 bg-[#0c0d12] border-b border-slate-800 z-30 p-6 flex flex-col gap-4 md:hidden shadow-2xl"
+            className="fixed inset-x-0 top-20 bg-[#0c0d12] border-b border-slate-800 z-30 p-6 flex flex-col gap-2 max-h-[calc(100vh-5rem)] overflow-y-auto lg:hidden shadow-2xl"
           >
-            {[
-              { name: "About", id: "about" },
-              { name: "Experience", id: "experience" },
-              { name: "Projects", id: "projects" },
-              { name: "Skills", id: "skills" },
-              { name: "Achievements", id: "achievements" },
-              { name: "Education", id: "education" },
-              { name: "Contact", id: "contact" }
-            ].map((link) => (
+            {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
@@ -501,7 +506,7 @@ export default function Portfolio() {
 
               {/* Concise Description */}
               <p className="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
-                I build practical software, AI-powered applications, and real-world digital solutions.
+                Final-year B.Tech IT student who builds full-stack and AI-powered applications with Python, Django, JavaScript and React. Former Software Development Intern at the Smart City Research Center, IIIT Hyderabad.
               </p>
 
               {/* CTA Buttons */}
@@ -526,22 +531,22 @@ export default function Portfolio() {
               {/* Social Links */}
               <div className="mt-10 flex items-center gap-6 pt-6 border-t border-slate-800/80 w-full">
                 <a
-                  href="https://github.com/Vaishnavikillamsetty"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-2 text-sm font-mono"
                 >
                   <Github className="w-5 h-5" />
-                  <span className="hidden sm:inline">GitHub</span>
+                  <span>GitHub</span>
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/vaishnavi-killamsetty-bb0517314"
+                  href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-2 text-sm font-mono"
                 >
                   <Linkedin className="w-5 h-5" />
-                  <span className="hidden sm:inline">LinkedIn</span>
+                  <span>LinkedIn</span>
                 </a>
               </div>
             </motion.div>
@@ -580,7 +585,7 @@ export default function Portfolio() {
                 <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
                   <span className="flex items-center gap-1.5 text-emerald-400">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                    Active & Available
+                    Open to work
                   </span>
                   <span>B.Tech IT 2023–2027</span>
                 </div>
@@ -601,10 +606,13 @@ export default function Portfolio() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-6 space-y-6 text-slate-300 text-base leading-relaxed">
                 <p>
-                  I am a B.Tech Information Technology student at Aditya Institute of Technology and Management (AITAM) with practical software development experience through my internship and personal projects.
+                  I am a B.Tech Information Technology student at Aditya Institute of Technology and Management (AITAM) (2023–2027). I have built software through academic projects and a Software Development Internship at the Smart City Research Center, IIIT Hyderabad.
                 </p>
                 <p>
-                  My hands-on experience spans full-stack web applications, AI-integrated workflow tools, cross-platform mobile app development, database optimization, and microcontroller embedded systems.
+                  I work mainly with Python, Django, JavaScript, React, REST APIs and databases. My projects include a payment risk analysis platform, a student grievance system, a resume builder and an AI mock interview app.
+                </p>
+                <p>
+                  I enjoy turning real problems into practical, easy-to-use software. I am looking for a role where I can grow as a software engineer, with a focus on backend and full-stack development.
                 </p>
               </div>
 
@@ -613,22 +621,22 @@ export default function Portfolio() {
                 {[
                   {
                     title: "Software Development Internship",
-                    desc: "SCRC, IIIT Hyderabad — Mobile apps & REST APIs",
+                    desc: "SCRC, IIIT Hyderabad: mobile app, REST APIs and LED displays",
                     icon: Briefcase
                   },
                   {
                     title: "Full-Stack Projects",
-                    desc: "End-to-end web architectures with React, Node, FastAPI & Django",
+                    desc: "Web apps built with React, FastAPI, Django and Node.js",
                     icon: Code2
                   },
                   {
                     title: "AI-Powered Applications",
-                    desc: "Generative AI APIs, intelligent scoring, & dynamic synthesis",
+                    desc: "Claim analysis, interview feedback and priority detection",
                     icon: Sparkles
                   },
                   {
                     title: "Mobile + Embedded",
-                    desc: "React Native mobile tools paired with hardware sensors",
+                    desc: "React Native app connected to ESP32/ESP8266 LED displays",
                     icon: Cpu
                   }
                 ].map((item, idx) => (
@@ -666,7 +674,7 @@ export default function Portfolio() {
                     <div>
                       <h3 className="text-xl font-bold text-slate-100">Software Development Intern</h3>
                       <p className="text-sm font-mono text-cyan-400">
-                        Smart City Research Center (SCRC), IIIT Hyderabad — Hyderabad
+                        Smart City Research Center (SCRC), IIIT Hyderabad | Hyderabad, Telangana
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
@@ -674,28 +682,21 @@ export default function Portfolio() {
                         May 2026 – July 2026
                       </span>
                       <span className="px-3 py-1 text-xs font-mono rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        Completed Internship
+                        Internship
                       </span>
                     </div>
                   </div>
 
-                  <ul className="space-y-3 text-sm text-slate-300 mb-6 list-disc list-inside leading-relaxed">
-                    <li>
-                      Developed React Native / Expo application features connected via REST APIs to Firebase and Supabase backends.
-                    </li>
-                    <li>
-                      Implemented Running Detection and Fall Detection modules as part of the Smart Living Monitoring (SLM) project.
-                    </li>
-                    <li>
-                      Debugged the Crowd Monitoring Application by adding features, improving functionality, and testing application workflows.
-                    </li>
-                    <li>
-                      Integrated real-time hardware displays using ESP32 / ESP8266 microcontrollers.
-                    </li>
+                  <ul className="space-y-3 text-sm text-slate-300 mb-6 list-disc pl-5 leading-relaxed">
+                    <li>Developed a React Native (Expo) Communication App for real-time announcements.</li>
+                    <li>Integrated REST APIs, Firebase and Supabase for application communication and real-time data synchronization.</li>
+                    <li>Worked with ESP32/ESP8266 and LED matrix displays to show text received through an API.</li>
+                    <li>Contributed to the Crowd Monitoring App by testing login, GPS and maps, navigation, incident management, SOS alerts and family meeting points.</li>
+                    <li>Implemented Running Detection and Fall Detection modules for the Smart Living Monitoring (SLM) project.</li>
                   </ul>
 
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-800/60">
-                    {["React Native", "Expo", "REST APIs", "Firebase", "Supabase", "ESP32 / ESP8266", "IoT Sync"].map((tech, i) => (
+                    {["React Native", "Expo", "REST APIs", "Firebase", "Supabase", "ESP32 / ESP8266", "LED Matrix"].map((tech, i) => (
                       <span key={i} className="text-xs font-mono px-2.5 py-1 rounded bg-slate-800/60 text-slate-400">
                         {tech}
                       </span>
@@ -713,9 +714,9 @@ export default function Portfolio() {
             <div className="flex items-center justify-between mb-12">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">03 / Engineering Portfolio</span>
+                  <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">03 / Selected Work</span>
                 </div>
-                <h2 className="text-3xl font-bold text-slate-100">Selected Work</h2>
+                <h2 className="text-3xl font-bold text-slate-100">Projects</h2>
               </div>
             </div>
 
@@ -728,14 +729,14 @@ export default function Portfolio() {
                   whileHover={{ y: -2 }}
                   className="mb-16 rounded-2xl bg-gradient-to-b from-slate-900/90 via-slate-900/60 to-slate-950 border border-cyan-500/30 p-6 sm:p-10 relative overflow-hidden shadow-[0_0_50px_rgba(6,182,212,0.1)] group"
                 >
-                  <div className="absolute top-0 right-0 px-4 py-2 bg-gradient-to-l from-cyan-500/20 to-transparent text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider rounded-bl-xl border-b border-l border-cyan-500/20">
+                  <div className="sm:absolute top-0 right-0 inline-block px-4 py-2 bg-gradient-to-l from-cyan-500/20 to-transparent text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider rounded-bl-xl border-b border-l border-cyan-500/20">
                     {payProof.badge}
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-4">
                     <div className="lg:col-span-6 space-y-6">
                       <div className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400">
-                        <Shield className="w-4 h-4" /> HERO PROJECT
+                        <Shield className="w-4 h-4" /> FEATURED PROJECT
                       </div>
                       <div>
                         <h3 className="text-3xl font-extrabold text-slate-100 tracking-tight">{payProof.title}</h3>
@@ -784,40 +785,40 @@ export default function Portfolio() {
                       </div>
                     </div>
 
-                    {/* Placeholder Dashboard Visual for PayProof AI */}
+                    {/* Illustration only: sample data, not real cases */}
                     <div className="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-xl p-5 shadow-inner relative overflow-hidden font-mono text-xs">
                       <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4 text-slate-400">
                         <span className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                          PayProof AI Dispute Defense Dashboard
+                          PayProof AI case review
                         </span>
-                        <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded">FastAPI Backend API</span>
+                        <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded">Sample data</span>
                       </div>
 
                       <div className="space-y-3">
                         <div className="p-3 bg-slate-900/80 rounded border border-slate-800 flex items-center justify-between">
                           <div>
-                            <p className="text-slate-200 font-semibold">Dispute ID: #DSP-89214</p>
-                            <p className="text-[11px] text-slate-500">Merchant: E-Commerce Store</p>
+                            <p className="text-slate-200 font-semibold">Reason: product not received</p>
+                            <p className="text-[11px] text-slate-500">Evidence: payment, delivery, OTP</p>
                           </div>
                           <span className="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px]">
-                            Completeness: 94%
+                            Completeness: 80/100
                           </span>
                         </div>
 
                         <div className="p-3 bg-slate-900/80 rounded border border-slate-800 space-y-2">
                           <div className="flex justify-between text-slate-400 text-[11px]">
-                            <span>Deterministic Policy Check</span>
-                            <span className="text-emerald-400">PASSED</span>
+                            <span>Rule check</span>
+                            <span className="text-amber-400">1 FLAG</span>
                           </div>
                           <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                            <div className="bg-emerald-400 h-full w-[94%]" />
+                            <div className="bg-emerald-400 h-full w-[80%]" />
                           </div>
                         </div>
 
                         <div className="p-3 bg-slate-900/80 rounded border border-slate-800 text-slate-400 text-[11px]">
-                          <p className="text-cyan-400 font-semibold mb-1">&gt; AI Audit Trail Summary:</p>
-                          <p>"Proof of delivery and customer IP telemetry verified against policy rules."</p>
+                          <p className="text-cyan-400 font-semibold mb-1">&gt; For the reviewer:</p>
+                          <p>"Delivery record shows delivered despite the non-receipt claim. Needs human review."</p>
                         </div>
                       </div>
                     </div>
@@ -844,6 +845,7 @@ export default function Portfolio() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.title} on GitHub`}
                           className="text-slate-400 hover:text-cyan-400"
                         >
                           <Github className="w-4 h-4" />
@@ -897,13 +899,13 @@ export default function Portfolio() {
             {/* SMALLER OTHER PROJECTS SECTION */}
             <div className="pt-8 border-t border-slate-800/60">
               <h3 className="text-lg font-bold text-slate-200 mb-6 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-cyan-400" /> Embedded & IoT Experiments
+                <Terminal className="w-4 h-4 text-cyan-400" /> Embedded Project
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {PROJECTS.filter((p) => p.type === "other").map((project) => (
                   <div
                     key={project.id}
-                    className="p-5 rounded-lg bg-slate-900/30 border border-slate-800/60 flex items-start justify-between"
+                    className="p-5 rounded-lg bg-slate-900/30 border border-slate-800/60 flex items-start justify-between gap-4"
                   >
                     <div>
                       <h4 className="font-bold text-slate-200 text-sm mb-1">{project.title}</h4>
@@ -921,6 +923,7 @@ export default function Portfolio() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${project.title} on GitHub`}
                         className="text-slate-400 hover:text-cyan-400 p-1"
                       >
                         <Github className="w-4 h-4" />
@@ -973,9 +976,9 @@ export default function Portfolio() {
         <section id="achievements" className="py-24 border-t border-slate-800/40">
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">05 / Honors & Learning</span>
+              <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">05 / Awards & Learning</span>
             </div>
-            <h2 className="text-3xl font-bold text-slate-100 mb-12">Achievements</h2>
+            <h2 className="text-3xl font-bold text-slate-100 mb-12">Achievements & Certifications</h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* Main Hackathon Achievement Card */}
@@ -988,11 +991,11 @@ export default function Portfolio() {
                     🏆 First Prize
                   </span>
                   <h3 className="text-2xl font-bold text-slate-100 mt-4 mb-2">
-                    AITAM 7-Hour Build-A-Thon Hackathon
+                    Build-A-Thon Hackathon, AITAM
                   </h3>
                   <p className="text-xs font-mono text-slate-400 mb-4">July 2025</p>
                   <p className="text-slate-300 text-sm leading-relaxed">
-                    Awarded First Place for rapidly designing and prototyping an end-to-end full-stack software application within strict time constraints.
+                    Won first prize for developing a working product end to end within 7 hours.
                   </p>
                 </div>
               </div>
@@ -1010,8 +1013,13 @@ export default function Portfolio() {
                         key={idx}
                         className="p-3 rounded-lg bg-slate-800/40 border border-slate-800 text-slate-300 text-xs font-medium flex items-center gap-2"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                        {cert}
+                        <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-cyan-400" />
+                        <div>
+                          <p>{cert.name}</p>
+                          <p className="text-slate-400 font-mono mt-1">
+                            {cert.issuer}{cert.date ? `, ${cert.date}` : ""}
+                          </p>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1037,35 +1045,37 @@ export default function Portfolio() {
                     <GraduationCap className="w-5 h-5 text-cyan-400" />
                     <h3 className="text-lg font-bold text-slate-100">B.Tech – Information Technology</h3>
                   </div>
-                  <p className="text-sm text-slate-400">Aditya Institute of Technology and Management (AITAM)</p>
+                  <p className="text-sm text-slate-400">Aditya Institute of Technology and Management (AITAM), Tekkali, Andhra Pradesh</p>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span className="px-3 py-1 text-xs font-mono rounded-full bg-slate-800 text-slate-300 border border-slate-700">
                     2023 – 2027
                   </span>
-                  <p className="text-xs font-mono text-cyan-400 mt-2 font-semibold">CGPA: 7.28</p>
+                  <p className="text-xs font-mono text-cyan-400 mt-2 font-semibold">GPA: 7.40 / 10</p>
                 </div>
               </div>
 
               {/* Intermediate */}
               <div className="p-6 rounded-xl bg-slate-900/30 border border-slate-800/60 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-base font-bold text-slate-200">Intermediate – MPC</h3>
-                  <p className="text-xs text-slate-400">Narayana Junior College</p>
+                  <h3 className="text-base font-bold text-slate-200">Intermediate (Class XII), MPC</h3>
+                  <p className="text-xs text-slate-400">Narayana Junior College, Visakhapatnam</p>
                 </div>
-                <div className="text-right">
-                  <p className="text-xs font-mono text-slate-400">83.2%</p>
+                <div className="sm:text-right">
+                  <p className="text-xs font-mono text-slate-300">2021 – 2023</p>
+                  <p className="text-xs font-mono text-cyan-400 mt-2 font-semibold">83.2%</p>
                 </div>
               </div>
 
               {/* SSC */}
               <div className="p-6 rounded-xl bg-slate-900/30 border border-slate-800/60 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-base font-bold text-slate-200">SSC</h3>
-                  <p className="text-xs text-slate-400">Narayana High School</p>
+                  <h3 className="text-base font-bold text-slate-200">Secondary School Certificate (Class X)</h3>
+                  <p className="text-xs text-slate-400">Narayana High School, Visakhapatnam</p>
                 </div>
-                <div className="text-right">
-                  <p className="text-xs font-mono text-slate-400">95.83%</p>
+                <div className="sm:text-right">
+                  <p className="text-xs font-mono text-slate-300">2021</p>
+                  <p className="text-xs font-mono text-cyan-400 mt-2 font-semibold">95.83%</p>
                 </div>
               </div>
             </div>
@@ -1084,18 +1094,19 @@ export default function Portfolio() {
               Let's build something useful.
             </h2>
             <p className="text-slate-400 max-w-xl mx-auto text-base sm:text-lg mb-10">
-              I'm open to software development, full-stack, and AI-oriented opportunities.
+              I'm open to software development roles, especially backend, full-stack and AI-powered applications.
+              <span className="block mt-3 font-mono text-sm text-cyan-400 break-all">{EMAIL}</span>
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
-                href="mailto:contact@vaishnavikillamsetty.dev"
+                href={`mailto:${EMAIL}`}
                 className="flex items-center gap-2 px-6 py-3.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-colors shadow-[0_0_25px_rgba(6,182,212,0.2)]"
               >
                 <Mail className="w-4 h-4" /> Email Me
               </a>
               <a
-                href="https://www.linkedin.com/in/vaishnavi-killamsetty-bb0517314"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-3.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-bold text-sm hover:bg-slate-800 transition-colors"
@@ -1103,7 +1114,7 @@ export default function Portfolio() {
                 <Linkedin className="w-4 h-4 text-cyan-400" /> LinkedIn
               </a>
               <a
-                href="https://github.com/Vaishnavikillamsetty"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-3.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-bold text-sm hover:bg-slate-800 transition-colors"
@@ -1121,7 +1132,7 @@ export default function Portfolio() {
           <div>© 2026 Killamsetty Vaishnavi. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <a
-              href="https://github.com/Vaishnavikillamsetty"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-cyan-400 transition-colors"
@@ -1129,7 +1140,7 @@ export default function Portfolio() {
               GitHub
             </a>
             <a
-              href="https://www.linkedin.com/in/vaishnavi-killamsetty-bb0517314"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-cyan-400 transition-colors"
@@ -1151,14 +1162,17 @@ export default function Portfolio() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto flex items-center justify-center"
+            className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto flex"
           >
             <motion.div
               initial={{ scale: 0.95, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl overflow-hidden my-8"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
+              className="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl m-auto"
             >
               <button
                 onClick={() => setSelectedProject(null)}
@@ -1168,7 +1182,7 @@ export default function Portfolio() {
                 <X className="w-6 h-6" />
               </button>
 
-              <div className="mb-6">
+              <div className="mb-6 pr-10">
                 <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">Project Breakdown</span>
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-100 mt-1">{selectedProject.title}</h3>
                 <p className="text-sm font-mono text-slate-400">{selectedProject.subtitle}</p>
