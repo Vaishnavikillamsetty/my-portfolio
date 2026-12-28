@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
-import { ArrowUpRight, Award, Download, Mail, Menu, Play, X } from "lucide-react";
+import { ArrowUpRight, Award, Download, Mail, Menu, Play, Plus, X } from "lucide-react";
 import {
   CERTIFICATIONS,
   EMAIL,
@@ -18,11 +18,11 @@ const LIVE = PROJECTS.filter((p) => p.demo);
 const MORE = PROJECTS.filter((p) => !p.demo);
 
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-violet px-5 py-3 font-semibold text-white transition-colors hover:bg-violet-dark";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-night transition-colors hover:bg-accent-soft";
 const secondaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-ink/25 bg-card px-5 py-3 font-semibold text-ink transition-colors hover:border-ink";
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-body/50 px-5 py-3 font-semibold text-ink transition-colors hover:border-accent hover:text-accent";
 const textLink =
-  "inline-flex items-center gap-1 py-2 font-semibold text-violet underline-offset-4 hover:underline";
+  "inline-flex items-center gap-1 py-2 font-semibold text-accent underline-offset-4 hover:underline";
 
 function External({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   return (
@@ -34,9 +34,9 @@ function External({ href, className, children }: { href: string; className?: str
 
 function Tech({ items }: { items: string[] }) {
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Built with">
+    <ul className="flex flex-wrap gap-x-3 gap-y-1" aria-label="Built with">
       {items.map((item) => (
-        <li key={item} className="rounded-md bg-page px-2 py-1 text-sm text-body ring-1 ring-line">
+        <li key={item} className="text-sm text-body after:ml-3 after:text-line after:content-['/'] last:after:hidden">
           {item}
         </li>
       ))}
@@ -69,7 +69,7 @@ function DemoPreview({ project, onOpen, eager }: { project: Project; onOpen: Ope
       href={project.demo}
       onClick={(e) => onOpen(project, e)}
       aria-label={`Open the ${project.title} live demo`}
-      className="group relative block aspect-[16/10] overflow-hidden rounded-xl bg-ink ring-1 ring-line"
+      className="group relative block aspect-[16/10] overflow-hidden rounded-lg bg-night ring-1 ring-line transition-shadow hover:ring-2 hover:ring-accent"
     >
       {project.preview === "payproof" ? (
         <PayProofPreview />
@@ -83,7 +83,7 @@ function DemoPreview({ project, onOpen, eager }: { project: Project; onOpen: Ope
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
       )}
-      <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition-colors group-hover:bg-violet group-hover:text-white">
+      <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-night shadow-lg transition-colors group-hover:bg-accent-soft">
         <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> Open live demo
       </span>
     </a>
@@ -122,7 +122,7 @@ function CloseButton({ onClose }: { onClose: () => void }) {
       type="button"
       onClick={(e) => closeDialog(e.currentTarget, onClose)}
       aria-label="Close"
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink hover:bg-lilac"
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink hover:bg-line"
     >
       <X className="h-5 w-5" />
     </button>
@@ -145,7 +145,7 @@ function DemoViewer({ project, onClose }: { project: Project; onClose: () => voi
           </External>
           <CloseButton onClose={onClose} />
         </div>
-        {project.demoNote && <p className="bg-lilac px-4 py-2 text-sm text-ink sm:px-5">{project.demoNote}</p>}
+        {project.demoNote && <p className="bg-line px-4 py-2 text-sm text-ink sm:px-5">{project.demoNote}</p>}
         <div className="relative flex-1 bg-page">
           {!loaded && <p className="absolute inset-0 grid place-items-center">Loading the live site…</p>}
           <iframe
@@ -233,15 +233,56 @@ function CardLinks({ project, onDetails }: { project: Project; onDetails: (p: Pr
 }
 
 function Badge({ children }: { children: ReactNode }) {
-  return <span className="rounded-full bg-lilac px-3 py-1 text-sm font-semibold text-violet-dark">{children}</span>;
+  return <span className="rounded-md border border-accent/60 px-2.5 py-0.5 text-sm font-medium text-accent">{children}</span>;
 }
+
+/** One row of the "More projects" list. Native <details>, so it works with keyboard and search. */
+function ProjectRow({ project }: { project: Project }) {
+  return (
+    <details className="group border-b border-line">
+      <summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 className="text-xl font-semibold transition-colors group-hover:text-accent">{project.title}</h3>
+            {project.badge && <Badge>{project.badge}</Badge>}
+          </div>
+          <p className="mt-1">{project.subtitle}</p>
+        </div>
+        <Plus className="h-6 w-6 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden />
+      </summary>
+      <div className="max-w-3xl space-y-4 pb-7 leading-relaxed">
+        <p className="text-ink">{project.description}</p>
+        <ul className="list-disc space-y-1 pl-5 marker:text-accent">
+          {project.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+        {project.contribution && (
+          <p>
+            <strong className="font-semibold text-ink">What I did: </strong>
+            {project.contribution}
+          </p>
+        )}
+        <Tech items={project.tech} />
+        {project.github && (
+          <External href={project.github} className={textLink}>
+            View code<span className="sr-only"> for {project.title}</span> <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </External>
+        )}
+      </div>
+    </details>
+  );
+}
+
+const RESUME = { href: "/resume.pdf", download: "Killamsetty-Vaishnavi-Resume.pdf" };
+const sectionClass = "border-t border-line px-5 py-16 sm:px-10 lg:px-14 lg:py-24";
+const sectionTitle = "text-3xl font-bold sm:text-4xl";
 
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
   const [details, setDetails] = useState<Project | null>(null);
   const [demo, setDemo] = useState<Project | null>(null);
-  const lead = LIVE[0];
 
   // Highlight the section crossing the middle of the screen
   useEffect(() => {
@@ -261,109 +302,95 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="min-h-screen">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2">
+    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-night focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <a href="#top" className="flex items-center gap-3 font-display text-lg font-bold text-ink">
-            <img src="/logo.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-lg object-cover" />
+      {/* Side panel on computers, top bar on phones and tablets */}
+      <header className="panel sticky top-0 z-40 bg-accent text-night lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:p-8">
+        <div className="flex h-16 items-center justify-between px-5 sm:px-10 lg:h-auto lg:px-0">
+          <a href="#top" className="flex items-center gap-3 font-display text-xl font-bold lg:flex-col lg:items-start lg:gap-5 lg:text-3xl">
+            <img src="/logo.jpg" alt="" width={64} height={64} className="h-9 w-9 rounded-md object-cover lg:h-16 lg:w-16 lg:rounded-lg" />
             Vaishnavi
           </a>
-          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                aria-current={active === link.id ? "true" : undefined}
-                className="border-b-2 border-transparent py-1 font-medium transition-colors hover:text-violet aria-[current]:border-violet aria-[current]:text-violet"
-              >
-                {link.name}
-              </a>
-            ))}
-            <a href="/resume.pdf" download="Killamsetty-Vaishnavi-Resume.pdf" className={`${secondaryButton} !py-2`}>
-              Resume <Download className="h-4 w-4" aria-hidden />
-            </a>
-          </nav>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Menu"
             aria-expanded={menuOpen}
-            className="grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-lilac lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-md hover:bg-night/10 lg:hidden"
           >
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
-        {menuOpen && (
-          <nav aria-label="Mobile" className="absolute inset-x-0 border-b border-line bg-card px-5 pb-5 shadow-xl lg:hidden">
+        <p className="mt-2 hidden font-medium lg:block">Full-Stack Developer</p>
+
+        <div
+          className={`${menuOpen ? "block" : "hidden"} absolute inset-x-0 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-accent px-5 pb-6 shadow-2xl sm:px-10 lg:static lg:mt-10 lg:flex lg:max-h-none lg:flex-1 lg:flex-col lg:overflow-visible lg:p-0 lg:shadow-none`}
+        >
+          <nav aria-label="Main">
             {NAV_LINKS.map((link) => (
-              <a key={link.id} href={`#${link.id}`} onClick={() => setMenuOpen(false)} className="block border-b border-line py-3 text-lg font-medium text-ink">
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={() => setMenuOpen(false)}
+                aria-current={active === link.id ? "true" : undefined}
+                className="-mx-3 block rounded-md px-3 py-2.5 text-lg font-medium transition-colors hover:bg-night/10 aria-[current]:bg-night aria-[current]:text-accent"
+              >
                 {link.name}
               </a>
             ))}
-            <a href="/resume.pdf" download="Killamsetty-Vaishnavi-Resume.pdf" className={`${primaryButton} mt-5 w-full`}>
-              Download resume
-            </a>
           </nav>
-        )}
-      </header>
-
-      <main id="main">
-        <div id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 lg:grid-cols-[1fr_1.05fr] lg:pb-28 lg:pt-20">
-          <div>
-            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">Killamsetty Vaishnavi</h1>
-            <p className="mt-5 max-w-lg text-xl leading-relaxed">
-              I'm a final-year IT student who builds full-stack and AI-powered web apps. You can open some of them right here and try them.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className={primaryButton}>See live demos</a>
-              <a href="/resume.pdf" download="Killamsetty-Vaishnavi-Resume.pdf" className={secondaryButton}>
-                Download resume
-              </a>
-            </div>
-            <div className="mt-6 flex gap-6">
-              <External href={GITHUB_URL} className={textLink}>GitHub</External>
-              <External href={LINKEDIN_URL} className={textLink}>LinkedIn</External>
-              <a href={`mailto:${EMAIL}`} className={textLink}>Email</a>
+          <div className="mt-6 lg:mt-auto lg:pt-8">
+            <a {...RESUME} className="flex items-center justify-center gap-2 rounded-lg bg-night px-4 py-3 font-semibold text-ink transition-colors hover:bg-page">
+              Resume <Download className="h-4 w-4" aria-hidden />
+            </a>
+            <div className="mt-4 flex gap-5 font-semibold">
+              <External href={GITHUB_URL} className="py-1 underline-offset-4 hover:underline">GitHub</External>
+              <External href={LINKEDIN_URL} className="py-1 underline-offset-4 hover:underline">LinkedIn</External>
+              <a href={`mailto:${EMAIL}`} className="py-1 underline-offset-4 hover:underline">Email</a>
             </div>
           </div>
-          <div className="rounded-3xl bg-lilac p-4 sm:p-6">
-            <DemoPreview project={lead} onOpen={openDemo} eager />
-            <p className="mt-4 text-ink">
-              <strong className="font-semibold">{lead.title}</strong>: students report a problem and follow it until it is solved.
-            </p>
+        </div>
+      </header>
+
+      <main id="main" className="min-w-0">
+        <div id="top" className="flex flex-col justify-center px-5 py-20 sm:px-10 lg:min-h-[88dvh] lg:px-14">
+          <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-7xl xl:text-8xl">
+            Killamsetty <span className="block text-accent">Vaishnavi</span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+            I'm a final-year IT student who builds full-stack and AI-powered web apps. You can open some of them right here and try them.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href="#projects" className={primaryButton}>See live demos</a>
+            <a {...RESUME} className={secondaryButton}>Download resume</a>
           </div>
         </div>
 
-        <section id="about" className="border-y border-line bg-card">
-          <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 lg:grid-cols-[1fr_2fr] lg:py-20">
-            <h2 className="text-3xl font-bold sm:text-4xl">About me</h2>
-            <div className="max-w-2xl space-y-4 text-lg leading-relaxed">
-              <p>
-                I study Information Technology at Aditya Institute of Technology and Management (AITAM). I work mainly with Python, Django, JavaScript, React, REST APIs and databases.
-              </p>
-              <p>
-                In 2026 I completed a Software Development Internship at the Smart City Research Center, IIIT Hyderabad, where I worked on mobile apps and connected displays.
-              </p>
-              <p className="font-semibold text-ink">
-                I'm looking for a software development role, with a focus on backend and full-stack work.
-              </p>
-            </div>
+        <section id="about" className={sectionClass}>
+          <h2 className={sectionTitle}>About me</h2>
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
+            <p>
+              I study Information Technology at Aditya Institute of Technology and Management (AITAM). I work mainly with Python, Django, JavaScript, React, REST APIs and databases.
+            </p>
+            <p>
+              In 2026 I completed a Software Development Internship at the Smart City Research Center, IIIT Hyderabad, where I worked on mobile apps and connected displays.
+            </p>
+            <p className="font-semibold text-ink">
+              I'm looking for a software development role, with a focus on backend and full-stack work.
+            </p>
           </div>
         </section>
 
-        <section id="experience" className="mx-auto grid max-w-6xl gap-6 px-5 py-16 lg:grid-cols-[1fr_2fr] lg:py-24">
-          <div>
-            <h2 className="text-3xl font-bold sm:text-4xl">Experience</h2>
-            <p className="mt-3">May 2026 – July 2026</p>
-          </div>
-          <div className="max-w-2xl">
-            <h3 className="text-2xl font-bold">Software Development Intern</h3>
+        <section id="experience" className={sectionClass}>
+          <h2 className={sectionTitle}>Experience</h2>
+          <div className="mt-8 max-w-4xl rounded-lg bg-card p-6 sm:p-9">
+            <h3 className="text-2xl font-semibold">Software Development Intern</h3>
             <p className="mt-1 text-lg">Smart City Research Center (SCRC), IIIT Hyderabad</p>
-            <ul className="mt-6 list-disc space-y-3 pl-5 leading-relaxed marker:text-violet">
+            <p className="mt-1 font-medium text-accent">May 2026 – July 2026</p>
+            <ul className="mt-6 list-disc space-y-3 pl-5 leading-relaxed marker:text-accent">
               <li>Developed a React Native (Expo) Communication App for real-time announcements.</li>
               <li>Integrated REST APIs, Firebase and Supabase for communication and real-time data synchronization.</li>
               <li>Worked with ESP32/ESP8266 and LED matrix displays to show text received through an API.</li>
@@ -373,73 +400,52 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section id="projects" className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
-            <h2 className="text-3xl font-bold sm:text-4xl">Live demos</h2>
-            <p className="mt-3 max-w-2xl text-lg">Click a preview to open the deployed project without leaving this page.</p>
-            <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
-              {LIVE.map((project) => (
-                <article key={project.id}>
-                  <DemoPreview project={project} onOpen={openDemo} />
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <h3 className="text-2xl font-bold">{project.title}</h3>
-                    {project.badge && <Badge>{project.badge}</Badge>}
-                  </div>
-                  <p className="mt-2 leading-relaxed">{project.description}</p>
-                  {project.demoNote && <p className="mt-2 text-sm font-medium text-ink">{project.demoNote}</p>}
-                  <div className="mt-4"><Tech items={project.tech} /></div>
-                  <div className="mt-2"><CardLinks project={project} onDetails={setDetails} /></div>
-                </article>
-              ))}
-            </div>
-
-            <h2 className="mt-24 text-3xl font-bold sm:text-4xl">More projects</h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              {MORE.map((project, index) => (
-                <article
-                  key={project.id}
-                  className={`flex flex-col rounded-2xl border border-line bg-card p-6 ${index === 0 ? "md:col-span-2 md:p-8" : ""}`}
-                >
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-xl font-bold">{project.title}</h3>
-                    {project.badge && <Badge>{project.badge}</Badge>}
-                  </div>
-                  <p className="mb-5 mt-2 max-w-3xl leading-relaxed">{project.description}</p>
-                  <div className="mt-auto">
-                    <Tech items={project.tech} />
-                    <div className="mt-2"><CardLinks project={project} onDetails={setDetails} /></div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="skills" className="border-y border-line bg-card">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 lg:grid-cols-[1fr_2fr] lg:py-24">
-            <h2 className="text-3xl font-bold sm:text-4xl">Skills</h2>
-            <dl className="divide-y divide-line">
-              {SKILL_CATEGORIES.map((category) => (
-                <div key={category.title} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[12rem_1fr]">
-                  <dt className="font-semibold text-ink">{category.title}</dt>
-                  <dd className="text-lg">{category.skills.join(", ")}</dd>
+        <section id="projects" className={sectionClass}>
+          <h2 className={sectionTitle}>Live demos</h2>
+          <p className="mt-3 max-w-2xl text-lg">Click a preview to open the deployed project without leaving this page.</p>
+          <div className="mt-12 space-y-16 xl:space-y-24">
+            {LIVE.map((project, index) => (
+              <article key={project.id} className={`grid items-center gap-6 xl:gap-12 ${index % 2 ? "xl:grid-cols-[1fr_1.35fr]" : "xl:grid-cols-[1.35fr_1fr]"}`}>
+                <div className={index % 2 ? "xl:order-2" : ""}>
+                  <DemoPreview project={project} onOpen={openDemo} eager={index === 0} />
                 </div>
-              ))}
-            </dl>
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="text-3xl font-bold">{project.title}</h3>
+                    {project.badge && <Badge>{project.badge}</Badge>}
+                  </div>
+                  <p className="mt-3 leading-relaxed">{project.description}</p>
+                  {project.demoNote && <p className="mt-3 text-sm font-medium text-ink">{project.demoNote}</p>}
+                  <div className="mt-4"><Tech items={project.tech} /></div>
+                  <div className="mt-3"><CardLinks project={project} onDetails={setDetails} /></div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h2 className={`${sectionTitle} mt-24`}>More projects</h2>
+          <p className="mt-3 text-lg">Select a project to read more.</p>
+          <div className="mt-6 border-t border-line">
+            {MORE.map((project) => <ProjectRow key={project.id} project={project} />)}
           </div>
         </section>
 
-        <section id="education" className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
-          <div className="flex flex-col gap-5 rounded-3xl bg-lilac p-6 sm:flex-row sm:items-center sm:p-8">
-            <Award className="h-12 w-12 shrink-0 text-violet" aria-hidden />
+        <section id="skills" className={sectionClass}>
+          <h2 className={sectionTitle}>Skills</h2>
+          <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+            {SKILL_CATEGORIES.map((category) => (
+              <div key={category.title}>
+                <dt className="font-display text-xl font-semibold text-accent">{category.title}</dt>
+                <dd className="mt-2 text-lg leading-relaxed">{category.skills.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="education" className={sectionClass}>
+          <div className="grid gap-14 xl:grid-cols-2">
             <div>
-              <h2 className="text-2xl font-bold">First prize, Build-A-Thon Hackathon</h2>
-              <p className="mt-1 text-ink">AITAM, July 2025. Developed a working product from start to finish in 7 hours.</p>
-            </div>
-          </div>
-          <div className="mt-16 grid gap-14 lg:grid-cols-2">
-            <div>
-              <h2 className="text-3xl font-bold">Education</h2>
+              <h2 className={sectionTitle}>Education</h2>
               <ul className="mt-6 divide-y divide-line">
                 {[
                   ["B.Tech, Information Technology", "Aditya Institute of Technology and Management, Tekkali", "2023 – 2027", "GPA 7.40 / 10"],
@@ -455,7 +461,7 @@ export default function Portfolio() {
               </ul>
             </div>
             <div>
-              <h2 className="text-3xl font-bold">Certifications</h2>
+              <h2 className={sectionTitle}>Certifications</h2>
               <ul className="mt-6 divide-y divide-line">
                 {CERTIFICATIONS.map((cert) => (
                   <li key={cert.name} className="py-3 first:pt-0">
@@ -466,21 +472,26 @@ export default function Portfolio() {
               </ul>
             </div>
           </div>
+          <div className="mt-14 flex flex-col gap-5 rounded-lg bg-card p-6 sm:flex-row sm:items-center sm:p-8">
+            <Award className="h-12 w-12 shrink-0 text-accent" aria-hidden />
+            <div>
+              <h2 className="text-2xl font-bold">First prize, Build-A-Thon Hackathon</h2>
+              <p className="mt-1">AITAM, July 2025. Developed a working product from start to finish in 7 hours.</p>
+            </div>
+          </div>
         </section>
 
-        <section id="contact" className="bg-ink text-[#d6d0e6]">
-          <div className="mx-auto max-w-6xl px-5 py-20 lg:py-28">
-            <h2 className="max-w-2xl text-4xl font-extrabold text-white sm:text-5xl">Hiring for a software role? Let's talk.</h2>
-            <a href={`mailto:${EMAIL}`} className="mt-8 inline-flex max-w-full items-center gap-3 rounded-full bg-white px-5 py-4 font-semibold text-ink transition-colors hover:bg-lilac sm:px-6 sm:text-lg">
-              <Mail className="h-5 w-5 shrink-0" aria-hidden /> <span className="min-w-0 break-all">{EMAIL}</span>
-            </a>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-white">
-              <External href={LINKEDIN_URL} className="py-2 underline-offset-4 hover:underline">LinkedIn</External>
-              <External href={GITHUB_URL} className="py-2 underline-offset-4 hover:underline">GitHub</External>
-              <a href="/resume.pdf" download="Killamsetty-Vaishnavi-Resume.pdf" className="py-2 underline-offset-4 hover:underline">Resume</a>
-            </div>
-            <p className="mt-16 text-sm">© 2026 Killamsetty Vaishnavi</p>
+        <section id="contact" className={`${sectionClass} bg-night`}>
+          <h2 className="max-w-3xl text-4xl font-extrabold sm:text-6xl">Hiring for a software role? Let's talk.</h2>
+          <a href={`mailto:${EMAIL}`} className={`${primaryButton} mt-10 max-w-full sm:text-lg`}>
+            <Mail className="h-5 w-5 shrink-0" aria-hidden /> <span className="min-w-0 break-all">{EMAIL}</span>
+          </a>
+          <div className="mt-6 flex flex-wrap gap-x-8">
+            <External href={LINKEDIN_URL} className={textLink}>LinkedIn</External>
+            <External href={GITHUB_URL} className={textLink}>GitHub</External>
+            <a {...RESUME} className={textLink}>Resume</a>
           </div>
+          <p className="mt-16 text-sm">© 2026 Killamsetty Vaishnavi</p>
         </section>
       </main>
 

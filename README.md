@@ -18,7 +18,7 @@ My personal portfolio website. It covers my internship at the Smart City Researc
 - React 19 and TypeScript
 - Vite
 - Tailwind CSS v4
-- Lucide icons, Bricolage Grotesque and Figtree fonts
+- Lucide icons, Outfit and Figtree fonts
 - Deployed on Vercel
 
 ## Run it locally
