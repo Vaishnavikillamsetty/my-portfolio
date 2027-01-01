@@ -10,10 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "@fontsource-variable/figtree": "^6.0.0",
-    "@fontsource-variable/outfit": "^6.0.0",
     "autoprefixer": "^10.6.0",
     "lucide-react": "^1.45.0",
+    "matter-js": "^0.20.0",
     "postcss": "^8.5.28",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "@types/matter-js": "^0.20.2",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",

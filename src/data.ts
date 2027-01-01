@@ -12,8 +12,6 @@ export interface Project {
   demoNote?: string;
   /** For sites that do not allow other pages to show them in a frame. */
   demoNewTab?: boolean;
-  /** Screenshot in /public/previews, or "payproof" for the drawn sample. */
-  preview?: string;
   problem: string;
   solution: string;
   /** What happens from start to finish, in order. */
@@ -44,7 +42,6 @@ export const PROJECTS: Project[] = [
     id: "smartgriev",
     title: "SmartGriev",
     subtitle: "Smart Student Grievance & Accountability System",
-    preview: "/previews/smartgriev.webp",
     description:
       "A full-stack system where students submit grievances and follow them from HOD to Principal to the responsible domain admin, with role-based dashboards, file uploads and AI-assisted priority detection.",
     tech: ["Node.js", "Express", "JavaScript", "SQLite", "JWT", "Google Generative AI"],
@@ -76,7 +73,6 @@ export const PROJECTS: Project[] = [
     title: "PayProof AI",
     subtitle: "Payment Risk Analysis Platform",
     badge: "Razorpay AI Buildathon",
-    preview: "payproof",
     demoNote: "Interface preview: the case server is currently offline.",
     description:
       "A full-stack platform for reviewing disputed payments. It gathers the evidence for each case, flags risks with fixed rules, adds AI-assisted claim analysis, and leaves the final decision to a human reviewer.",
@@ -114,7 +110,6 @@ export const PROJECTS: Project[] = [
     badge: "Team project",
     demo: "https://vaishnavikillamsetty.github.io/GPT-Genie/",
     demoNote: "Interface preview: AI replies are currently offline.",
-    preview: "/previews/gptgenie.webp",
     description:
       "A simple web chat page for sending prompts to the Gemini API through a Google Apps Script backend.",
     tech: ["JavaScript", "HTML", "Tailwind CSS", "Google Apps Script", "Gemini API"],
@@ -135,7 +130,6 @@ export const PROJECTS: Project[] = [
     subtitle: "Company Policy Chat for New Employees",
     demo: "https://ai-powered-hr-assistant.vercel.app/",
     demoNote: "Interface preview: sign-in is currently offline.",
-    preview: "/previews/hr.webp",
     description:
       "A chat assistant that helps new employees find answers about company policies, onboarding and benefits, using a built-in knowledge base.",
     tech: ["React", "TypeScript", "Express", "SQLite", "Gemini API", "Tailwind CSS"],
@@ -164,7 +158,6 @@ export const PROJECTS: Project[] = [
     demo: "https://iomt-intrusion-detection.onrender.com",
     demoNote: "The dashboard needs a login. The site can take about a minute to wake up.",
     demoNewTab: true,
-    preview: "/previews/iomt.webp",
     description:
       "A privacy-preserving system that detects cyberattacks on medical devices. Each gateway trains on its own data and shares only protected updates, never the raw records.",
     tech: ["Python", "LightGBM", "Flower", "FastAPI", "React", "Docker"],
