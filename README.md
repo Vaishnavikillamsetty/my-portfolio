@@ -42,7 +42,7 @@ npm run lint     # check the code
 
 ## Where to edit
 
-- `src/data.ts`: projects, skills, certifications and links. A project with a `demo` link appears under "Live demos".
+- `src/data.ts`: projects, skills, certifications and links. A project with a `demo` link appears under "Live demos". Optional `steps`, `results` and `limits` fill out its case study.
 - `public/previews/`: demo screenshots (1280 x 800).
 - `src/App.tsx`: page layout, About, Experience and Education.
 - `public/resume.pdf`: the resume that visitors download.

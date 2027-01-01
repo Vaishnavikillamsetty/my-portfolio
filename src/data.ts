@@ -14,7 +14,13 @@ export interface Project {
   preview?: string;
   problem: string;
   solution: string;
+  /** What happens from start to finish, in order. */
+  steps?: string[];
   features: string[];
+  /** Measured outcomes only. */
+  results?: string;
+  /** What the project does not do yet. */
+  limits?: string;
   contribution?: string;
 }
 
@@ -41,15 +47,23 @@ export const PROJECTS: Project[] = [
       "A full-stack system where students submit grievances and follow them from HOD to Principal to the responsible domain admin, with role-based dashboards, file uploads and AI-assisted priority detection.",
     tech: ["Node.js", "Express", "JavaScript", "SQLite", "JWT", "Google Generative AI"],
     demo: "https://smart-student-grievance-redressal-s.vercel.app/",
+    demoNote: "Interface preview: sign-in is currently offline.",
     github: "https://github.com/Vaishnavikillamsetty/Smart-Student-Grievance-Redressal-System-SmartGriev-",
     problem:
       "Students often cannot see who is handling a complaint or whether it has moved forward, and urgent issues can get lost among routine ones.",
     solution:
       "SmartGriev gives every grievance a clear path, a status, a priority and a deadline, and shows each role only the grievances it is responsible for.",
+    steps: [
+      "A student submits a grievance, with a photo if it helps.",
+      "The system sets a priority and a deadline from the description.",
+      "The HOD reviews it and forwards it to the Principal.",
+      "The Principal assigns it to the right domain, such as hostel, exams or transport.",
+      "The domain admin resolves it, and the student can rate the outcome."
+    ],
     features: [
       "Separate dashboards for students, HODs, the Principal and domain admins",
-      "AI priority detection, with keyword rules also available",
-      "Deadlines with overdue and escalation levels",
+      "AI priority detection, with keyword rules as a backup when the AI is unavailable",
+      "Deadlines that mark late grievances as overdue and raise their escalation level",
       "JWT login and file uploads for evidence"
     ],
     contribution:
@@ -61,7 +75,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Payment Risk Analysis Platform",
     badge: "Razorpay AI Buildathon",
     preview: "payproof",
-    demoNote: "The free server sleeps when idle, so cases can take about a minute to load.",
+    demoNote: "Interface preview: the case server is currently offline.",
     description:
       "A full-stack platform for reviewing disputed payments. It gathers the evidence for each case, flags risks with fixed rules, adds AI-assisted claim analysis, and leaves the final decision to a human reviewer.",
     tech: ["FastAPI", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "SQLAlchemy", "OpenRouter"],
@@ -71,13 +85,23 @@ export const PROJECTS: Project[] = [
       "When a customer disputes a payment, the proof is scattered across payment, delivery, OTP and communication records, so reviewing a case by hand is slow and evidence is easy to miss.",
     solution:
       "PayProof AI brings that evidence into one case, scores how complete it is, checks it for contradictions, and gives the reviewer an AI recommendation to approve or override.",
+    steps: [
+      "A dispute is opened and its payment, delivery, OTP and message records are collected.",
+      "Fixed rules look for contradictions, such as a \"not received\" claim on a delivered order.",
+      "AI checks the claim against the evidence and suggests an action with a confidence score.",
+      "A reviewer approves, contests, escalates or asks for more evidence.",
+      "Every step is written to the audit log."
+    ],
     features: [
       "Rule-based risk flags, such as amount mismatches and conflicting OTP records",
       "Evidence completeness score from 0 to 100",
       "AI-assisted claim analysis with a confidence score",
       "Human review step before a case is resolved",
+      "Signature checks on incoming Razorpay webhooks",
       "Case lifecycle tracking and an audit log of every status change"
     ],
+    results: "92 backend tests and 10 frontend tests cover the rules, case lifecycle, webhooks and review screens.",
+    limits: "The demo uses simulated payment records, not real transactions.",
     contribution:
       "Built the FastAPI REST APIs, the PostgreSQL data model with SQLAlchemy, and the React and TypeScript frontend for reviewing cases, evidence, claims and risk scores."
   },
@@ -118,6 +142,12 @@ export const PROJECTS: Project[] = [
       "New employees ask the same policy and onboarding questions, and the answers are spread across documents.",
     solution:
       "The assistant finds the matching policy text first, then uses Gemini to answer from it.",
+    steps: [
+      "The employee signs in with a work email and employee ID.",
+      "The app searches the policy knowledge base for text that matches the question.",
+      "Gemini writes an answer from that text.",
+      "The chat is saved, so the employee can come back to it."
+    ],
     features: [
       "Employee check before the chat opens",
       "Answers based on a policy knowledge base",
@@ -137,13 +167,23 @@ export const PROJECTS: Project[] = [
       "Detecting attacks on connected medical devices usually means sending sensitive data to a central server.",
     solution:
       "Several gateways train one shared LightGBM model through the Flower framework, with secure aggregation and differential privacy protecting what they send.",
+    steps: [
+      "Each gateway summarizes its own traffic records and adds privacy noise.",
+      "Secure aggregation combines the summaries, so the server sees only the total.",
+      "The server grows the shared LightGBM model and sends it back to every gateway.",
+      "The finished model labels traffic as normal or an attack, shown on the dashboard."
+    ],
     features: [
       "Federated training simulated across three gateways",
       "Secure aggregation, so the server sees only combined updates",
       "Differential privacy with a measured privacy budget",
       "Tested on the WUSTL-EHMS-2020, ECU-IoHT and CICIoMT2024 datasets",
       "FastAPI backend and React dashboard that replays recorded traffic"
-    ]
+    ],
+    results:
+      "With privacy noise on (ε = 10), the model reached an attack F1 score of 99.8% on ECU-IoHT, 99.8% on CICIoMT2024 and 62.1% on WUSTL-EHMS-2020. The WUSTL model is 44 KB.",
+    limits:
+      "On WUSTL-EHMS-2020 it finds 97% of data alteration attacks but only 5% of spoofing attacks. The three gateways are simulated on one machine, not run on hospital devices."
   },
   {
     id: "ai-resume-builder",
@@ -157,12 +197,19 @@ export const PROJECTS: Project[] = [
       "Students and freshers find it hard to format a resume well and to tell which skills a job description is really asking for.",
     solution:
       "The app stores resume details in a structured profile, turns them into a formatted resume, and extracts keywords from a pasted job description to compare with the user's skills.",
+    steps: [
+      "The user logs in and fills in education, experience, skills and certifications.",
+      "The app turns the profile into a formatted resume, ready to print or save as a PDF.",
+      "The user pastes a job description, and spaCy picks out its main keywords.",
+      "The app lists which of those keywords match the user's skills and which are missing."
+    ],
     features: [
       "User login with a saved profile for each user",
       "Create, edit and delete education, experience, skills and certifications",
-      "Formatted resume preview with PDF output",
+      "Formatted resume preview that prints or saves as a PDF from the browser",
       "Job description analysis showing matching and missing skills"
     ],
+    limits: "Skills must match a keyword exactly, so \"REST API\" and \"APIs\" count as different skills.",
     contribution:
       "Built the Django models, forms and views, the resume templates, and the job description analysis."
   },
@@ -178,9 +225,16 @@ export const PROJECTS: Project[] = [
       "Students preparing for placements need regular interview practice, but quick and specific feedback is hard to get.",
     solution:
       "The app uses Gemini to create new questions for the chosen topic and level, and to explain how good each answer was.",
+    steps: [
+      "The user picks a topic and a difficulty level.",
+      "A Google Apps Script backend asks Gemini for a new question.",
+      "The user answers, and Gemini evaluates the answer.",
+      "The app shows a score and written feedback."
+    ],
     features: [
       "Easy, medium and hard difficulty levels",
       "Technical, behavioral, system design and coding practice",
+      "Questions can be read aloud by the browser",
       "Already-asked questions are excluded from new requests",
       "Score and written feedback on answers"
     ],
@@ -192,19 +246,25 @@ export const PROJECTS: Project[] = [
     title: "CodeMorph AI",
     subtitle: "AI Code Conversion Tool",
     description:
-      "A web app for converting code from one programming language to another, with a side-by-side view, an explanation of the changes, and code analysis.",
+      "A web app for converting code from one programming language to another, with a side-by-side view, user accounts and a saved history.",
     tech: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Tailwind CSS", "Docker"],
     github: "https://github.com/Vaishnavikillamsetty/CodeMorph-Ai",
     problem:
-      "Moving code to another language by hand is slow, and it is hard to see what changed and why.",
+      "Moving code to another language by hand is slow, and it is hard to keep track of what changed.",
     solution:
-      "CodeMorph sends the code to a chosen AI model and shows the converted version next to the original, with an explanation.",
+      "CodeMorph sends the code to an OpenAI model and shows the converted version next to the original.",
+    steps: [
+      "The user signs in, pastes code and picks the target language.",
+      "The FastAPI backend sends the code to OpenAI and stores the result.",
+      "The app shows both versions, with the differences highlighted."
+    ],
     features: [
-      "Convert, explain and analyze code",
-      "Support for several AI providers",
+      "Conversion between 16 programming languages",
       "Difference view between original and converted code",
-      "User accounts and conversion history"
-    ]
+      "User accounts and conversion history",
+      "Admin dashboard with usage figures"
+    ],
+    limits: "Without an OpenAI key it falls back to simple text rules. The explanation and analysis panels are still placeholders."
   },
   {
     id: "scrc-communication-app",
@@ -238,11 +298,16 @@ export const PROJECTS: Project[] = [
       "Without clear records, it is hard to trace a medicine batch or notice stock that is about to expire.",
     solution:
       "Every batch and transaction is recorded, and each transaction is linked to the one before it with a SHA-256 hash.",
+    steps: [
+      "A medicine is added with its batch number, quantity and expiry date.",
+      "Each stock change is saved as a new transaction.",
+      "The transaction stores the hash of the one before it, so later edits can be detected.",
+      "The dashboard warns about low stock and medicines that expire within 30 days."
+    ],
     features: [
       "Drug inventory and transaction history",
       "Low-stock and expiry alerts",
-      "Hash-linked transaction records",
-      "Login with user roles"
+      "Hash-linked transaction records"
     ]
   },
   {
@@ -251,7 +316,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Embedded Automation",
     badge: "Hardware",
     description:
-      "An Arduino prototype that closes a railway gate when an ultrasonic sensor detects something approaching, and opens it again once the track is clear.",
+      "An Arduino prototype that moves a model railway gate when an ultrasonic sensor detects something within 20 cm, and moves it back once the track is clear.",
     tech: ["Arduino", "C++", "Ultrasonic Sensor", "Servo Motor"],
     github: "https://github.com/Vaishnavikillamsetty/Automatic-Railway-Gate-Control-System",
     problem:
@@ -262,6 +327,7 @@ export const PROJECTS: Project[] = [
       "Ultrasonic distance measurement",
       "Automatic gate opening and closing with a servo motor"
     ],
+    limits: "It is a tabletop model with one sensor, not a system for a real crossing.",
     contribution:
       "Built the circuit and wrote the Arduino program."
   }

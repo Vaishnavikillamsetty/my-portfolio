@@ -44,6 +44,59 @@ function Tech({ items }: { items: string[] }) {
   );
 }
 
+function CaseSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h4 className="mb-1 font-display text-lg font-semibold text-ink">{title}</h4>
+      {children}
+    </div>
+  );
+}
+
+/** The full story of a project. Used in the details window and in "More projects". */
+function CaseStudy({ project }: { project: Project }) {
+  return (
+    <div className="space-y-6 leading-relaxed">
+      <CaseSection title="The problem">
+        <p>{project.problem}</p>
+      </CaseSection>
+      <CaseSection title="How it works">
+        <p>{project.solution}</p>
+        {project.steps && (
+          <ol className="mt-3 list-decimal space-y-1.5 border-l-2 border-line pl-9 marker:font-semibold marker:text-accent">
+            {project.steps.map((step) => (
+              <li key={step} className="pl-1">{step}</li>
+            ))}
+          </ol>
+        )}
+      </CaseSection>
+      <CaseSection title="Main features">
+        <ul className="list-disc space-y-1 pl-5 marker:text-accent">
+          {project.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+      </CaseSection>
+      {project.results && (
+        <CaseSection title="Results">
+          <p>{project.results}</p>
+        </CaseSection>
+      )}
+      {project.limits && (
+        <CaseSection title="Current limits">
+          <p>{project.limits}</p>
+        </CaseSection>
+      )}
+      {project.contribution && (
+        <CaseSection title="What I did">
+          <p>{project.contribution}</p>
+        </CaseSection>
+      )}
+      <Tech items={project.tech} />
+    </div>
+  );
+}
+
 /** Sample data drawn in HTML, not a screenshot of real cases. */
 function PayProofPreview() {
   return (
@@ -163,42 +216,20 @@ function DemoViewer({ project, onClose }: { project: Project; onClose: () => voi
 function ProjectDetails({ project, onClose, onOpenDemo }: { project: Project; onClose: () => void; onOpenDemo: OpenDemo }) {
   return (
     <Modal
-      label={`${project.title} details`}
+      label={`${project.title} case study`}
       onClose={onClose}
       className="max-h-[90dvh] w-[calc(100vw-2rem)] max-w-2xl overflow-y-auto rounded-2xl"
     >
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-bold">{project.title}</h2>
+            <h3 className="text-3xl font-bold">{project.title}</h3>
             <p className="mt-1">{project.subtitle}</p>
           </div>
           <CloseButton onClose={onClose} />
         </div>
-        <div className="mt-6 space-y-6 leading-relaxed">
-          <div>
-            <h3 className="mb-1 text-lg font-semibold">The problem</h3>
-            <p>{project.problem}</p>
-          </div>
-          <div>
-            <h3 className="mb-1 text-lg font-semibold">How it works</h3>
-            <p>{project.solution}</p>
-          </div>
-          <div>
-            <h3 className="mb-1 text-lg font-semibold">Main features</h3>
-            <ul className="list-disc space-y-1 pl-5">
-              {project.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </div>
-          {project.contribution && (
-            <div>
-              <h3 className="mb-1 text-lg font-semibold">What I did</h3>
-              <p>{project.contribution}</p>
-            </div>
-          )}
-          <Tech items={project.tech} />
+        <div className="mt-6">
+          <CaseStudy project={project} />
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           {project.demo && (
@@ -220,8 +251,8 @@ function ProjectDetails({ project, onClose, onOpenDemo }: { project: Project; on
 function CardLinks({ project, onDetails }: { project: Project; onDetails: (p: Project) => void }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6">
-      <button type="button" onClick={() => onDetails(project)} aria-label={`${project.title} details`} className={textLink}>
-        Details
+      <button type="button" onClick={() => onDetails(project)} aria-label={`${project.title} case study`} className={textLink}>
+        Case study
       </button>
       {project.github && (
         <External href={project.github} className={textLink}>
@@ -250,20 +281,9 @@ function ProjectRow({ project }: { project: Project }) {
         </div>
         <Plus className="h-6 w-6 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden />
       </summary>
-      <div className="max-w-3xl space-y-4 pb-7 leading-relaxed">
+      <div className="max-w-3xl space-y-6 pb-7 leading-relaxed">
         <p className="text-ink">{project.description}</p>
-        <ul className="list-disc space-y-1 pl-5 marker:text-accent">
-          {project.features.map((feature) => (
-            <li key={feature}>{feature}</li>
-          ))}
-        </ul>
-        {project.contribution && (
-          <p>
-            <strong className="font-semibold text-ink">What I did: </strong>
-            {project.contribution}
-          </p>
-        )}
-        <Tech items={project.tech} />
+        <CaseStudy project={project} />
         {project.github && (
           <External href={project.github} className={textLink}>
             View code<span className="sr-only"> for {project.title}</span> <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -361,7 +381,7 @@ export default function Portfolio() {
             Killamsetty <span className="block text-accent">Vaishnavi</span>
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
-            I'm a final-year IT student who builds full-stack and AI-powered web apps. You can open some of them right here and try them.
+            I'm a final-year IT student who builds full-stack and AI-powered web apps. You can open some of them right here.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="#projects" className={primaryButton}>See live demos</a>
@@ -491,7 +511,7 @@ export default function Portfolio() {
             <External href={GITHUB_URL} className={textLink}>GitHub</External>
             <a {...RESUME} className={textLink}>Resume</a>
           </div>
-          <p className="mt-16 text-sm">© 2026 Killamsetty Vaishnavi</p>
+          <p className="mt-16 text-sm">© {new Date().getFullYear()} Killamsetty Vaishnavi</p>
         </section>
       </main>
 

@@ -45,6 +45,7 @@
 /* The side panel is yellow, so its focus ring must be dark */
 .panel :focus-visible { outline-color: var(--color-night); }
 
+dialog { scrollbar-color: var(--color-line) transparent; }
 dialog::backdrop { background: rgb(5 12 10 / 0.8); }
 body:has(dialog[open]) { overflow: hidden; }
 
