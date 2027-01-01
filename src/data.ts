@@ -8,8 +8,10 @@ export interface Project {
   github?: string;
   /** Deployed site. Projects with a demo appear in the "Live demos" section. */
   demo?: string;
-  /** Shown to visitors when part of the demo is slow or offline. Delete it once fixed. */
+  /** Shown to visitors when part of the demo is slow, offline or needs a login. */
   demoNote?: string;
+  /** For sites that do not allow other pages to show them in a frame. */
+  demoNewTab?: boolean;
   /** Screenshot in /public/previews, or "payproof" for the drawn sample. */
   preview?: string;
   problem: string;
@@ -159,6 +161,10 @@ export const PROJECTS: Project[] = [
     title: "Federated Intrusion Detection for IoMT",
     subtitle: "Final-Year B.Tech Project",
     badge: "Final-year project",
+    demo: "https://iomt-intrusion-detection.onrender.com",
+    demoNote: "The dashboard needs a login. The site can take about a minute to wake up.",
+    demoNewTab: true,
+    preview: "/previews/iomt.webp",
     description:
       "A privacy-preserving system that detects cyberattacks on medical devices. Each gateway trains on its own data and shares only protected updates, never the raw records.",
     tech: ["Python", "LightGBM", "Flower", "FastAPI", "React", "Docker"],
