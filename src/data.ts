@@ -227,7 +227,7 @@ export const PROJECTS: Project[] = [
     title: "AI-Powered HR Assistant",
     subtitle: "Company Policy Chat for New Employees",
     demo: "https://ai-powered-hr-assistant.vercel.app/",
-    demoNote: "Interface preview: sign-in is currently offline.",
+    demoNote: "Sign in with a sample employee shown on the page. The first sign-in can take about a minute while the server wakes up.",
     description:
       "A chat assistant that helps new employees find answers about company policies, onboarding and benefits, using a built-in knowledge base.",
     tech: ["React", "TypeScript", "Express", "SQLite", "Gemini API", "Tailwind CSS"],
