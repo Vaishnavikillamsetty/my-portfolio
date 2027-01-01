@@ -2,6 +2,11 @@
 
 My personal portfolio website. It covers my internship at the Smart City Research Center (IIIT Hyderabad), my projects, skills, certifications and education, and includes my resume to download.
 
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+
 **Live site:** https://my-portfolio-virid-one-2aeidoa55c.vercel.app
 
 ## Featured projects
@@ -42,7 +47,7 @@ npm run lint     # check the code
 
 ## Where to edit
 
-- `src/data.ts`: projects, skills, certifications and links. A project with a `demo` link appears under "Live demos".
+- `src/data.ts`: projects, skills, certifications and links. A project with a `demo` link appears under "Live demos". Optional `steps`, `results` and `limits` fill out its case study.
 - `public/previews/`: demo screenshots (1280 x 800).
 - `src/App.tsx`: page layout, About, Experience and Education.
 - `public/resume.pdf`: the resume that visitors download.
