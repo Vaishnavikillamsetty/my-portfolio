@@ -115,13 +115,16 @@ function PayProofPreview() {
   );
 }
 
+const newTab = (project: Project) => (project.demoNewTab ? { target: "_blank", rel: "noreferrer" } : {});
+
 /** Clickable preview. A normal link, so open-in-new-tab and no-JavaScript still work. */
 function DemoPreview({ project, onOpen, eager }: { project: Project; onOpen: OpenDemo; eager?: boolean }) {
   return (
     <a
       href={project.demo}
+      {...newTab(project)}
       onClick={(e) => onOpen(project, e)}
-      aria-label={`Open the ${project.title} live demo`}
+      aria-label={`Open the ${project.title} live demo${project.demoNewTab ? " in a new tab" : ""}`}
       className="group relative block aspect-[16/10] overflow-hidden rounded-lg bg-night ring-1 ring-line transition-shadow hover:ring-2 hover:ring-accent"
     >
       {project.preview === "payproof" ? (
@@ -233,7 +236,7 @@ function ProjectDetails({ project, onClose, onOpenDemo }: { project: Project; on
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           {project.demo && (
-            <a href={project.demo} onClick={(e) => onOpenDemo(project, e)} className={primaryButton}>
+            <a href={project.demo} {...newTab(project)} onClick={(e) => onOpenDemo(project, e)} className={primaryButton}>
               <Play className="h-4 w-4 fill-current" aria-hidden /> Live demo
             </a>
           )}
@@ -315,7 +318,7 @@ export default function Portfolio() {
   }, []);
 
   const openDemo: OpenDemo = (project, event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (project.demoNewTab || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     setDetails(null);
     setDemo(project);
@@ -422,7 +425,7 @@ export default function Portfolio() {
 
         <section id="projects" className={sectionClass}>
           <h2 className={sectionTitle}>Live demos</h2>
-          <p className="mt-3 max-w-2xl text-lg">Click a preview to open the deployed project without leaving this page.</p>
+          <p className="mt-3 max-w-2xl text-lg">Click a preview to open the deployed project.</p>
           <div className="mt-12 space-y-16 xl:space-y-24">
             {LIVE.map((project, index) => (
               <article key={project.id} className={`grid items-center gap-6 xl:gap-12 ${index % 2 ? "xl:grid-cols-[1fr_1.35fr]" : "xl:grid-cols-[1.35fr_1fr]"}`}>
