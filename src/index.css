@@ -84,11 +84,16 @@ body:has(dialog[open]) { overflow: hidden; }
 .tick { stroke-dasharray: 100; animation: draw 5.2s ease-in-out infinite; }
 .write { stroke-dasharray: 100; animation: draw 4s ease-in-out infinite; }
 .voice { animation: voice 0.9s ease-in-out infinite alternate; }
-.flip { animation: flip 3s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
 .led { animation: led 1.8s ease-in-out infinite; }
-.link { animation: link 2s ease-in-out infinite; }
 .gate { transform-origin: 0 50% !important; animation: gate 5s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
 
+.fly-word { animation: fly-word 7s cubic-bezier(0.6, 0, 0.2, 1) infinite both; }
+.arrive { animation: arrive 7s cubic-bezier(0.3, 1.4, 0.5, 1) infinite both; }
+.snap-after { animation: snap-after 7s cubic-bezier(0.5, 0, 0.2, 1) infinite both; }
+.blink { animation: blink 4s infinite; }
+.bar { animation: lift 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite alternate; }
+.scene .arms { transform-origin: bottom; animation: press 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite alternate; }
+.breathe-slow { animation: breathe 4.8s ease-in-out infinite; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
 @keyframes grow-x { to { transform: scaleX(1); } }
 @keyframes tuck { to { transform: scale(0.93); } }
@@ -112,10 +117,14 @@ body:has(dialog[open]) { overflow: hidden; }
 @keyframes packet-2 { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(240px, -82px); } }
 @keyframes breathe { 50% { transform: scale(1.14); } }
 @keyframes voice { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
-@keyframes flip { 0%, 30% { transform: none; } 50%, 80% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
 @keyframes led { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
-@keyframes link { 0%, 100% { transform: none; } 50% { transform: translateY(-8px); } }
 @keyframes gate { 0%, 25% { transform: none; } 45%, 75% { transform: rotate(-68deg); } 100% { transform: none; } }
+@keyframes fly-word { 0%, 12% { transform: none; } 24% { transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2 - 70px)) rotate(-6deg); } 36%, 94% { transform: translate(var(--dx), var(--dy)); } 100% { transform: none; } }
+@keyframes arrive { 0% { opacity: 0; transform: translateY(26px) scale(0.7); } 7%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes snap-after { 0%, 52% { transform: none; } 60%, 94% { transform: translate(18px, 34px) rotate(9deg); } 100% { transform: none; } }
+@keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(0.1); } }
+@keyframes lift { 0%, 12% { transform: translateY(58px); } 88%, 100% { transform: none; } }
+@keyframes press { 0%, 12% { transform: scaleY(0.32); } 88%, 100% { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -123,4 +132,5 @@ body:has(dialog[open]) { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
   .quarter, .puff { opacity: 0; }
   .still-shown { opacity: 1; }
+  .fly-word { transform: translate(var(--dx), var(--dy)); }
 }

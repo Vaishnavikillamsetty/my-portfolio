@@ -104,51 +104,33 @@ export const PROJECTS: Project[] = [
       "Built the FastAPI REST APIs, the PostgreSQL data model with SQLAlchemy, and the React and TypeScript frontend for reviewing cases, evidence, claims and risk scores."
   },
   {
-    id: "gpt-genie",
-    title: "GPT-Genie",
-    subtitle: "Gemini Chat Interface",
-    badge: "Team project",
-    demo: "https://vaishnavikillamsetty.github.io/GPT-Genie/",
-    demoNote: "Interface preview: AI replies are currently offline.",
+    id: "codemorph",
+    title: "CodeMorph",
+    subtitle: "Code Converter That Checks Itself",
     description:
-      "A simple web chat page for sending prompts to the Gemini API through a Google Apps Script backend.",
-    tech: ["JavaScript", "HTML", "Tailwind CSS", "Google Apps Script", "Gemini API"],
-    github: "https://github.com/Vaishnavikillamsetty/GPT-Genie",
+      "Turns JavaScript into Python and Python into JavaScript, then runs both programs in the browser to see if they print the same thing.",
+    tech: ["React", "TypeScript", "Web Workers", "Pyodide", "FastAPI", "PostgreSQL"],
+    demo: "https://vaishnavikillamsetty.github.io/CodeMorph-Ai/",
+    github: "https://github.com/Vaishnavikillamsetty/CodeMorph-Ai",
     problem:
-      "Calling an AI API straight from a web page exposes the API key to every visitor.",
+      "Converted code often looks right but behaves differently, and nobody notices until later.",
     solution:
-      "The page sends each prompt to a Google Apps Script backend, which calls Gemini and returns the reply.",
-    features: [
-      "Prompt box with a loading indicator",
-      "Replies shown on the same page",
-      "Clear error messages when a request fails"
-    ]
-  },
-  {
-    id: "hr-assistant",
-    title: "AI-Powered HR Assistant",
-    subtitle: "Company Policy Chat for New Employees",
-    demo: "https://ai-powered-hr-assistant.vercel.app/",
-    demoNote: "Interface preview: sign-in is currently offline.",
-    description:
-      "A chat assistant that helps new employees find answers about company policies, onboarding and benefits, using a built-in knowledge base.",
-    tech: ["React", "TypeScript", "Express", "SQLite", "Gemini API", "Tailwind CSS"],
-    github: "https://github.com/Vaishnavikillamsetty/AI-powered-HR-assistant",
-    problem:
-      "New employees ask the same policy and onboarding questions, and the answers are spread across documents.",
-    solution:
-      "The assistant finds the matching policy text first, then uses Gemini to answer from it.",
+      "CodeMorph reads the program into a syntax tree, writes it again in the other language, and compares what the two programs print.",
     steps: [
-      "The employee signs in with a work email and employee ID.",
-      "The app searches the policy knowledge base for text that matches the question.",
-      "Gemini writes an answer from that text.",
-      "The chat is saved, so the employee can come back to it."
+      "The user pastes JavaScript or Python, or picks a sample.",
+      "The code is parsed: JavaScript with acorn, Python with Python's own parser running in the browser.",
+      "The converter writes the program in the other language, and shared words fly across to their new place.",
+      "Both programs run in web workers and their output is compared."
     ],
     features: [
-      "Employee check before the chat opens",
-      "Answers based on a policy knowledge base",
-      "Saved chat sessions and message history"
-    ]
+      "Works in the browser with no account or server",
+      "Covers functions, closures, classes, collections, comprehensions, sorting and errors",
+      "Stops at code it does not cover and names the line, instead of guessing",
+      "Endless loops are stopped after 6 seconds",
+      "Optional FastAPI server for accounts, history and more languages through OpenAI"
+    ],
+    results: "More than 50 test programs are converted, run in both languages and compared on every change.",
+    limits: "Async code, generators and regular expressions are not covered. The server is not hosted, so the live site offers JavaScript and Python only."
   },
   {
     id: "iomt-ids",
@@ -185,85 +167,155 @@ export const PROJECTS: Project[] = [
       "On WUSTL-EHMS-2020 it finds 97% of data alteration attacks but only 5% of spoofing attacks. The three gateways are simulated on one machine, not run on hospital devices."
   },
   {
-    id: "ai-resume-builder",
-    title: "AI-Driven Resume Builder",
-    subtitle: "Resume Creation & Job Match Tool",
+    id: "pharma-chain",
+    title: "Pharma Chain",
+    subtitle: "Medicine Stock With a Tamper-Evident Record",
     description:
-      "A full-stack web app for creating and editing a resume, previewing it, saving it as a PDF, and comparing it with a job description to see which skills match and which are missing.",
-    tech: ["Django", "Python", "JavaScript", "HTML", "CSS", "SQLite", "spaCy"],
-    github: "https://github.com/Vaishnavikillamsetty/resume-builder",
+      "Keeps track of medicine batches from arrival to patient. Every movement is linked to the one before it, so a changed record shows at once.",
+    tech: ["React", "JavaScript", "Node.js", "Express", "SQLite", "SHA-256"],
+    demo: "https://vaishnavikillamsetty.github.io/pharma-chain-tracker/",
+    demoNote: "This demo keeps its data in your browser. Nothing is sent to a server.",
+    github: "https://github.com/Vaishnavikillamsetty/pharma-chain-tracker",
     problem:
-      "Students and freshers find it hard to format a resume well and to tell which skills a job description is really asking for.",
+      "Without clear records, it is hard to trace a medicine batch or notice stock that is about to expire.",
     solution:
-      "The app stores resume details in a structured profile, turns them into a formatted resume, and extracts keywords from a pasted job description to compare with the user's skills.",
+      "Every batch and movement is recorded, and each record carries the SHA-256 hash of the one before it.",
     steps: [
-      "The user logs in and fills in education, experience, skills and certifications.",
-      "The app turns the profile into a formatted resume, ready to print or save as a PDF.",
-      "The user pastes a job description, and spaCy picks out its main keywords.",
-      "The app lists which of those keywords match the user's skills and which are missing."
+      "A batch is added with its code, quantity and expiry date.",
+      "Each movement is written as a new entry in the record.",
+      "The entry stores the hash of the one before it.",
+      "The app checks the whole chain and points to the first entry that was changed."
     ],
     features: [
-      "User login with a saved profile for each user",
-      "Create, edit and delete education, experience, skills and certifications",
-      "Formatted resume preview that prints or saves as a PDF from the browser",
-      "Job description analysis showing matching and missing skills"
+      "Stock, low-stock and expiry views",
+      "Expired medicine cannot be given out",
+      "Try it yourself: change an old entry in the demo and watch the chain break",
+      "Server version with accounts, hashed passwords and a login limit"
     ],
-    limits: "Skills must match a keyword exactly, so \"REST API\" and \"APIs\" count as different skills.",
-    contribution:
-      "Built the Django models, forms and views, the resume templates, and the job description analysis."
+    limits: "It is a linked record in one database, not a blockchain shared between companies."
   },
   {
     id: "ai-mock-interview",
-    title: "AI-Powered Mock Interview Platform",
-    subtitle: "Interview Practice with Instant Feedback",
+    title: "Interview Pal",
+    subtitle: "AI-Powered Mock Interview Platform",
     description:
-      "An interview practice app that generates questions by topic and difficulty with the Gemini API, then evaluates each answer and gives a score and feedback.",
-    tech: ["Google Apps Script", "Gemini API", "JavaScript", "HTML", "Tailwind CSS"],
+      "Practise four kinds of interview round with Pal, an animated interviewer. Answers are checked at once, and coding answers run against real test cases.",
+    tech: ["JavaScript", "HTML", "CSS", "Web Workers", "Google Apps Script", "Gemini API"],
+    demo: "https://vaishnavikillamsetty.github.io/AI-Powered-Mock-Interview-Platform/",
     github: "https://github.com/Vaishnavikillamsetty/AI-Powered-Mock-Interview-Platform",
     problem:
       "Students preparing for placements need regular interview practice, but quick and specific feedback is hard to get.",
     solution:
-      "The app uses Gemini to create new questions for the chosen topic and level, and to explain how good each answer was.",
+      "Each round checks answers in the way that suits it: a reason for every choice, the STAR method for stories, a checklist for designs and test cases for code.",
     steps: [
-      "The user picks a topic and a difficulty level.",
-      "A Google Apps Script backend asks Gemini for a new question.",
-      "The user answers, and Gemini evaluates the answer.",
-      "The app shows a score and written feedback."
+      "The user picks a round, a topic and a level.",
+      "Pal asks a question and can read it aloud.",
+      "The page checks the answer and explains it.",
+      "The score is saved in the browser with past rounds."
     ],
     features: [
-      "Easy, medium and hard difficulty levels",
-      "Technical, behavioral, system design and coding practice",
-      "Questions can be read aloud by the browser",
-      "Already-asked questions are excluded from new requests",
-      "Score and written feedback on answers"
+      "Technical, behavioural, system design and coding rounds",
+      "90 technical questions across 10 topics",
+      "JavaScript and Python answers run safely in the browser",
+      "Works without an account or a key",
+      "Optional Gemini connection for new questions"
     ],
-    contribution:
-      "Built the web interface, the Google Apps Script backend, and the Gemini prompts for generating questions and evaluating answers."
+    limits: "The live site uses the built-in questions. The Gemini connection needs your own key."
   },
   {
-    id: "codemorph",
-    title: "CodeMorph AI",
-    subtitle: "AI Code Conversion Tool",
+    id: "hr-assistant",
+    title: "AI-Powered HR Assistant",
+    subtitle: "Company Policy Chat for New Employees",
+    demo: "https://ai-powered-hr-assistant.vercel.app/",
+    demoNote: "Interface preview: sign-in is currently offline.",
     description:
-      "A web app for converting code from one programming language to another, with a side-by-side view, user accounts and a saved history.",
-    tech: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Tailwind CSS", "Docker"],
-    github: "https://github.com/Vaishnavikillamsetty/CodeMorph-Ai",
+      "A chat assistant that helps new employees find answers about company policies, onboarding and benefits, using a built-in knowledge base.",
+    tech: ["React", "TypeScript", "Express", "SQLite", "Gemini API", "Tailwind CSS"],
+    github: "https://github.com/Vaishnavikillamsetty/AI-powered-HR-assistant",
     problem:
-      "Moving code to another language by hand is slow, and it is hard to keep track of what changed.",
+      "New employees ask the same policy and onboarding questions, and the answers are spread across documents.",
     solution:
-      "CodeMorph sends the code to an OpenAI model and shows the converted version next to the original.",
+      "The assistant finds the matching policy text first, then uses Gemini to answer from it.",
     steps: [
-      "The user signs in, pastes code and picks the target language.",
-      "The FastAPI backend sends the code to OpenAI and stores the result.",
-      "The app shows both versions, with the differences highlighted."
+      "The employee signs in with a work email and employee ID.",
+      "The app searches the policy knowledge base for text that matches the question.",
+      "Gemini writes an answer from that text.",
+      "The chat is saved, so the employee can come back to it."
     ],
     features: [
-      "Conversion between 16 programming languages",
-      "Difference view between original and converted code",
-      "User accounts and conversion history",
-      "Admin dashboard with usage figures"
+      "Employee check before the chat opens",
+      "Answers based on a policy knowledge base",
+      "Saved chat sessions and message history"
+    ]
+  },
+  {
+    id: "gpt-genie",
+    title: "GPT-Genie",
+    subtitle: "Gemini Chat Interface",
+    badge: "Team project",
+    demo: "https://vaishnavikillamsetty.github.io/GPT-Genie/",
+    demoNote: "Interface preview: AI replies are currently offline.",
+    description:
+      "A simple web chat page for sending prompts to the Gemini API through a Google Apps Script backend.",
+    tech: ["JavaScript", "HTML", "Tailwind CSS", "Google Apps Script", "Gemini API"],
+    github: "https://github.com/Vaishnavikillamsetty/GPT-Genie",
+    problem:
+      "Calling an AI API straight from a web page exposes the API key to every visitor.",
+    solution:
+      "The page sends each prompt to a Google Apps Script backend, which calls Gemini and returns the reply.",
+    features: [
+      "Prompt box with a loading indicator",
+      "Replies shown on the same page",
+      "Clear error messages when a request fails"
+    ]
+  },
+  {
+    id: "sunshine-gym",
+    title: "Sunshine Gym Tracker",
+    subtitle: "Workout Log With a Moving Coach",
+    description:
+      "Write down each gym visit and see how often you really go. A drawn figure performs the exercise you choose.",
+    tech: ["JavaScript", "HTML", "CSS", "SVG"],
+    demo: "https://vaishnavikillamsetty.github.io/sunshine-gym-tracker/",
+    github: "https://github.com/Vaishnavikillamsetty/sunshine-gym-tracker",
+    problem:
+      "It is easy to forget what you trained and how often you went.",
+    solution:
+      "A short form records the time and the exercises, and a chart shows one sun for every day trained in the last 12 weeks.",
+    features: [
+      "16 animated movements for 27 exercises",
+      "Several exercises in one visit, with sets and reps or minutes",
+      "Download all visits as a CSV file",
+      "Data stays in the visitor's browser"
+    ]
+  },
+  {
+    id: "ai-resume-builder",
+    title: "Resume Press",
+    subtitle: "AI-Driven Resume Builder and Job Check",
+    description:
+      "Write a resume and watch the page take shape as you type, print it, and compare it with a job advert to see which skills match.",
+    tech: ["Django", "Python", "spaCy", "PostgreSQL", "JavaScript", "CSS"],
+    github: "https://github.com/Vaishnavikillamsetty/resume-builder",
+    problem:
+      "Students and freshers find it hard to format a resume well and to tell which skills a job description is really asking for.",
+    solution:
+      "The app keeps each resume as structured data, lays it out for printing, and picks the skills out of a pasted job advert to compare with the user's own.",
+    steps: [
+      "The user creates an account and fills in experience, education, skills and certificates.",
+      "The finished page updates beside the form.",
+      "The user prints it or saves it as a PDF.",
+      "The user pastes a job advert and sees skills that are listed, only mentioned, or missing."
     ],
-    limits: "Without an OpenAI key it falls back to simple text rules. The explanation and analysis panels are still placeholders."
+    features: [
+      "Live page preview while typing",
+      "Knows about 150 skills and their other spellings, so \"REST API\" and \"RESTful APIs\" match",
+      "spaCy adds other words that the advert repeats",
+      "Text stays on the server and is not sent to an AI company"
+    ],
+    limits: "Not hosted yet. The code page explains how to run it.",
+    contribution:
+      "Built the Django models, forms and views, the resume templates, and the job description analysis."
   },
   {
     id: "scrc-communication-app",
@@ -284,30 +336,6 @@ export const PROJECTS: Project[] = [
     ],
     contribution:
       "Developed the React Native app, integrated the REST APIs, Firebase and Supabase, and worked on the API-based LED display."
-  },
-  {
-    id: "pharma-chain",
-    title: "Pharma Chain Tracker",
-    subtitle: "Medicine Inventory & Supply Tracking",
-    description:
-      "A system for tracking medicine stock and transactions, with alerts for low stock and medicines that will expire soon.",
-    tech: ["React", "Node.js", "Express", "SQLite", "JavaScript"],
-    github: "https://github.com/Vaishnavikillamsetty/pharma-chain-tracker",
-    problem:
-      "Without clear records, it is hard to trace a medicine batch or notice stock that is about to expire.",
-    solution:
-      "Every batch and transaction is recorded, and each transaction is linked to the one before it with a SHA-256 hash.",
-    steps: [
-      "A medicine is added with its batch number, quantity and expiry date.",
-      "Each stock change is saved as a new transaction.",
-      "The transaction stores the hash of the one before it, so later edits can be detected.",
-      "The dashboard warns about low stock and medicines that expire within 30 days."
-    ],
-    features: [
-      "Drug inventory and transaction history",
-      "Low-stock and expiry alerts",
-      "Hash-linked transaction records"
-    ]
   },
   {
     id: "railway-gate-control",

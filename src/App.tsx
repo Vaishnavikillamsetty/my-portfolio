@@ -212,7 +212,11 @@ const CARD_COLORS: Record<string, string> = {
   "payproof-ai": "on-dark bg-ink text-white [&_h3]:text-white",
   "gpt-genie": "bg-sky text-ink",
   "hr-assistant": "bg-mint text-ink",
-  "iomt-ids": "on-dark bg-cobalt text-white [&_h3]:text-white"
+  "iomt-ids": "on-dark bg-cobalt text-white [&_h3]:text-white",
+  "pharma-chain": "bg-sky text-ink",
+  codemorph: "bg-lilac text-ink",
+  "ai-mock-interview": "bg-coral text-ink",
+  "sunshine-gym": "bg-lilac text-ink"
 };
 
 /** A large project card with its own moving illustration. */

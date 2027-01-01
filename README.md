@@ -15,8 +15,10 @@ My personal portfolio website. It covers my internship at the Smart City Researc
 | --- | --- | --- |
 | [PayProof AI](https://github.com/Vaishnavikillamsetty/payproof-ai) ([demo](https://payproof-frontend.vercel.app/)) | Payment risk analysis with rule checks, AI analysis and human review | FastAPI, React, TypeScript, PostgreSQL |
 | [SmartGriev](https://github.com/Vaishnavikillamsetty/Smart-Student-Grievance-Redressal-System-SmartGriev-) ([demo](https://smart-student-grievance-redressal-s.vercel.app/)) | Student grievance tracking from HOD to Principal to domain admin | Node.js, Express, SQLite |
-| [AI-Driven Resume Builder](https://github.com/Vaishnavikillamsetty/resume-builder) | Resume creation, preview and job description matching | Django, JavaScript, SQLite |
-| [AI-Powered Mock Interview Platform](https://github.com/Vaishnavikillamsetty/AI-Powered-Mock-Interview-Platform) | Interview questions and feedback from AI | Google Apps Script, Gemini API, Tailwind CSS |
+| [CodeMorph](https://github.com/Vaishnavikillamsetty/CodeMorph-Ai) ([demo](https://vaishnavikillamsetty.github.io/CodeMorph-Ai/)) | Converts JavaScript and Python into each other and proves it by running both | React, TypeScript, Pyodide, FastAPI |
+| [Pharma Chain](https://github.com/Vaishnavikillamsetty/pharma-chain-tracker) ([demo](https://vaishnavikillamsetty.github.io/pharma-chain-tracker/)) | Medicine stock with a tamper-evident record | React, Node.js, SQLite |
+| [Interview Pal](https://github.com/Vaishnavikillamsetty/AI-Powered-Mock-Interview-Platform) ([demo](https://vaishnavikillamsetty.github.io/AI-Powered-Mock-Interview-Platform/)) | Four kinds of interview practice with instant checks | JavaScript, Web Workers, Gemini API |
+| [Resume Press](https://github.com/Vaishnavikillamsetty/resume-builder) | Resume writing, printing and job description matching | Django, spaCy, PostgreSQL |
 
 ## Tech stack
 
